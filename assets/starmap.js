@@ -347,7 +347,7 @@ function renderSvg(o) {
   s.push(`<line x1="${cx-130}" y1="${oy}" x2="${cx-14}" y2="${oy}" stroke="${t.accent}" stroke-width="0.8" opacity="0.7"/>`);
   s.push(`<line x1="${cx+14}" y1="${oy}" x2="${cx+130}" y2="${oy}" stroke="${t.accent}" stroke-width="0.8" opacity="0.7"/>`);
   s.push(`<path d="M ${cx} ${oy-5} L ${cx+4} ${oy} L ${cx} ${oy+5} L ${cx-4} ${oy} Z" fill="${t.accent}"/>`);
-  s.push(`<text x="${cx}" y="${oy+34}" fill="${t.sub}" font-family="${POSTER_FONT}" font-size="21" letter-spacing="6" text-anchor="middle">${esc((o.place||'').toUpperCase())}</text>`);
+  s.push(`<text x="${cx}" y="${oy+34}" fill="${t.sub}" font-family="${POSTER_FONT}" font-size="21" letter-spacing="6" text-anchor="middle">${esc(((o.placeLabel||'').trim()||o.place||'').toUpperCase())}</text>`);
   // ⛔цвет даты как в печати: у luxe и noir это `sub` — noir печатался золотом, превью показывало голубым
   s.push(`<text x="${cx}" y="${oy+68}" fill="${o.theme==='porcelain' ? t.ink : o.theme==='midnight' ? '#c9d6f2' : t.sub}" font-family="${POSTER_FONT}" font-size="19" letter-spacing="1" text-anchor="middle">${months[MO]} ${D}, ${Y}  ·  ${o.timeStr}</text>`);
   const latS = Math.abs(o.lat).toFixed(4) + '°' + (o.lat >= 0 ? 'N' : 'S');
@@ -437,7 +437,7 @@ let placeGateBox = null, placeGateGo = null;
 let samplePreset = false;
 let nightKey = null;
 let nightGateBox = null, nightGateGo = null;
-const currentNightKey = () => [state.dateStr, state.timeStr, state.place, state.dedication].join('|');
+const currentNightKey = () => [state.dateStr, state.timeStr, state.place, state.placeLabel || '', state.dedication].join('|');
 
 function longDate(dateStr) {
   const d = new Date(dateStr + 'T12:00:00');
@@ -795,6 +795,7 @@ function attachGeocode() {
     placeConfirmed = true;      // место привязано человеком — гейт перед оплатой пройден
     hidePlaceGate();
     showEcho(false);
+    if (attachPlaceLabel.sync) attachPlaceLabel.sync();
     refresh();
   }
 
@@ -1061,7 +1062,7 @@ function attachControls() {
         hideBuyProblem();
         window.SknAttr.navigateViaDesign({
           product: 'sky', design_code: code, format: formatToken(),
-          place: { name: state.place, lat: state.lat, lon: state.lon },
+          place: placePayload(),
           dedication: state.dedication || '',
           return_path: location.pathname,
         }, link || null).then(r => {
@@ -1169,7 +1170,7 @@ function attachDigital() {
       }
       window.SknAttr.navigateViaDesign({
         product: 'sky', design_code: digitalCode(), format: digitalFormat(),
-        place: { name: state.place, lat: state.lat, lon: state.lon },
+        place: placePayload(),
         dedication: state.dedication || '',
         return_path: location.pathname,
       }, null).then(r => {
@@ -1182,6 +1183,57 @@ function attachDigital() {
       runBuyGates(go, setPending);
     }, 300);
   });
+}
+
+/* ── СВОЯ ПОДПИСЬ МЕСТА (28.11.2026) ──
+   Покупатель хотел напечатать место своими словами, а поле «Place» — поиск города: что набрано,
+   то и геокодируется, и печатается найденное название. Теперь отдельное поле: звёзды считаются
+   по найденному месту (state.place + координаты), а на постере строка state.placeLabel, если она есть.
+   В запись дизайна уходит place.label; fulfil печатает label, а сверку с координатами делает по name.
+   Разметку 40+ страниц не трогаем — элемент создаётся на лету под полем места. */
+const PLACE_LABEL_MAX = 40;
+function attachPlaceLabel() {
+  const input = document.getElementById('sm-place');
+  const field = input && input.closest('.sm-field');
+  if (!field || document.getElementById('sm-place-label')) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'sm-field sm-place-label-field';
+  wrap.innerHTML =
+    '<button type="button" class="sm-place-label-toggle" style="background:none;border:0;padding:0;' +
+      'color:var(--moon-sub);font-family:var(--sans);font-size:.8rem;text-decoration:underline;cursor:pointer;">' +
+      'Write the place your own way</button>' +
+    '<div class="sm-place-label-box" hidden>' +
+      '<label for="sm-place-label">Place as printed <span style="text-transform:none;letter-spacing:0;">' +
+        '(optional, up to ' + PLACE_LABEL_MAX + ' characters)</span></label>' +
+      '<input type="text" id="sm-place-label" maxlength="' + PLACE_LABEL_MAX + '" autocomplete="off" ' +
+        'placeholder="e.g. Our first flat, Hackney">' +
+      '<div class="sm-place-echo sm-place-label-note"></div>' +
+    '</div>';
+  field.insertAdjacentElement('afterend', wrap);
+  const toggle = wrap.querySelector('.sm-place-label-toggle');
+  const box = wrap.querySelector('.sm-place-label-box');
+  const own = wrap.querySelector('#sm-place-label');
+  const note = wrap.querySelector('.sm-place-label-note');
+  const show = () => { toggle.hidden = true; box.hidden = false; };
+  attachPlaceLabel.sync = () => {
+    own.value = state.placeLabel || '';
+    if (state.placeLabel) show();
+    note.textContent = state.place
+      ? 'The sky is still calculated for ' + state.place + '. Leave this empty to print that name.'
+      : 'Pick the place above first: the sky is calculated for it.';
+  };
+  toggle.addEventListener('click', () => { show(); attachPlaceLabel.sync(); own.focus(); });
+  own.addEventListener('input', () => {
+    state.placeLabel = own.value.replace(/\s+/g, ' ').trimStart().slice(0, PLACE_LABEL_MAX);
+    refresh();
+  });
+  own.addEventListener('blur', () => { state.placeLabel = (state.placeLabel || '').trim(); });
+  attachPlaceLabel.sync();
+}
+/* что уходит в запись дизайна: label только если покупатель его написал */
+function placePayload() {
+  const label = (state.placeLabel || '').trim();
+  return Object.assign({ name: state.place, lat: state.lat, lon: state.lon }, label ? { label } : {});
 }
 
 /* ───────────────────────── boot ───────────────────────── */
@@ -1218,6 +1270,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('.sm-format').forEach(b => b.classList.toggle('active', b.dataset.frametype === state.frameType));
   // цвета рам отрисует refresh() → renderFrameColors()
   attachGeocode();
+  attachPlaceLabel();
   attachControls();
   refresh();
 });
@@ -1230,11 +1283,11 @@ window.SM_RESET_OWN = function () {
   var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
   state.dateStr = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
   state.timeStr = '21:00';
-  state.place = ''; state.dedication = ''; lineConfirmed = false;
+  state.place = ''; state.placeLabel = ''; state.dedication = ''; lineConfirmed = false;
   state.theme = 'midnight'; state.frameType = 'print'; state.size = '3040'; state.frameColor = 'white';
   placeConfirmed = false;
   var set = function (id, v) { var el = document.getElementById(id); if (el) el.value = v; };
-  set('sm-date', state.dateStr); set('sm-time', state.timeStr); set('sm-place', ''); set('sm-dedication', '');
+  set('sm-date', state.dateStr); set('sm-time', state.timeStr); set('sm-place', ''); set('sm-dedication', ''); if (attachPlaceLabel.sync) attachPlaceLabel.sync();
   var echo = document.getElementById('sm-place-echo'); if (echo) echo.textContent = '';
   document.querySelectorAll('.sm-theme').forEach(function (b) { b.classList.toggle('active', b.dataset.theme === 'midnight'); });
   document.querySelectorAll('.sm-format').forEach(function (b) { b.classList.toggle('active', b.dataset.frametype === 'print'); });

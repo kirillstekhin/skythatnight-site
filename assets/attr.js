@@ -380,7 +380,9 @@
   }
   function designFp(c) {
     var pl = c.place || {};
-    return JSON.stringify([c.product, c.design_code, c.format, c.dedication || '', pl.name || '', pl.lat, pl.lon]);
+    var fp = [c.product, c.design_code, c.format, c.dedication || '', pl.name || '', pl.lat, pl.lon];
+    if (pl.label) fp.push(pl.label);   /* своя подпись места (28.11.2026): другая подпись — другая попытка */
+    return JSON.stringify(fp);
   }
   function designAttempt(content) {
     var fp = designFp(content);
@@ -392,7 +394,7 @@
   }
   function designAttemptDrop() { set(sessionStorage, DESIGN_ATTEMPT_KEY, null); }
 
-  /* content: {product, design_code, format, place:{name,lat,lon}, dedication, return_path}.
+  /* content: {product, design_code, format, place:{name,lat,lon[,label]}, dedication, return_path}.
      fallbackLink — Payment Link этого формата (в тестовой сборке — ТОЛЬКО тестовая) или null.
      → Promise<{ok, fallback?, navigated?, message?}>; `navigated` = переход уже был. */
   function navigateViaDesign(content, fallbackLink) {
