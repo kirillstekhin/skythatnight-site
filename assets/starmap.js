@@ -536,7 +536,50 @@ function askLineConfirm(onKeep) {
   lineGateBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
-/* Вопросы перед оплатой — по очереди: ночь (если она по умолчанию/пример), строка, место.
+/* ⛔ГЕЙТ ПОДПИСИ МЕСТА (29.11.2026). Подпись написана для одного места, а место потом сменили —
+   на постере стояли бы старые слова над другим небом. Спрашиваем один раз на каждое новое место;
+   правка подписи — тоже согласие (labelFor ставит поле ввода). */
+let labelFor = '', labelGateBox = null, labelGateGo = null;
+const placeKey = () => [state.place, state.lat, state.lon].join('|');
+const labelNeedsAsk = () => !!(state.placeLabel || '').trim() && labelFor !== placeKey();
+function hideLabelGate() { if (labelGateBox) labelGateBox.hidden = true; }
+
+function askLabelConfirm(onKeep) {
+  const input = document.getElementById('sm-place-label');
+  if (!input) { labelFor = placeKey(); onKeep(); return; }
+  labelGateGo = onKeep;
+  if (!labelGateBox) {
+    labelGateBox = document.createElement('div');
+    labelGateBox.className = 'sm-label-gate';
+    labelGateBox.style.cssText = 'margin:.55rem 0;padding:.7rem .9rem;border:1px solid #c9a961;border-radius:6px;' +
+      'font-size:.9rem;line-height:1.5;';
+    labelGateBox.innerHTML =
+      'You changed the place to <strong class="g-place"></strong>, but your print still says ' +
+      '<strong class="g-label"></strong>. Keep those words?' +
+      '<div style="margin-top:.55rem;display:flex;gap:.6rem;flex-wrap:wrap">' +
+      '<button type="button" class="sm-gate-keep" style="background:#c9a961;color:#111;border:0;' +
+      'padding:.45rem .95rem;border-radius:4px;cursor:pointer;font:inherit">Keep my words</button>' +
+      '<button type="button" class="sm-gate-change" style="background:transparent;color:inherit;' +
+      'border:1px solid currentColor;padding:.45rem .95rem;border-radius:4px;cursor:pointer;' +
+      'font:inherit;opacity:.85">Change them</button></div>';
+    input.insertAdjacentElement('afterend', labelGateBox);
+    labelGateBox.querySelector('.sm-gate-keep').addEventListener('click', () => {
+      labelFor = placeKey(); hideLabelGate();
+      if (labelGateGo) labelGateGo();
+    });
+    labelGateBox.querySelector('.sm-gate-change').addEventListener('click', () => {
+      hideLabelGate();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      input.focus();
+    });
+  }
+  labelGateBox.querySelector('.g-place').textContent = state.place;
+  labelGateBox.querySelector('.g-label').textContent = '“' + state.placeLabel.trim() + '”';
+  labelGateBox.hidden = false;
+  labelGateBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* Вопросы перед оплатой — по очереди: ночь (если она по умолчанию/пример), строка, подпись места, место.
    Каждый ждёт человека: кнопка на это время живая (setPend(false)). */
 function runBuyGates(go, setPend) {
   if ((samplePreset || isDefaultNight()) && nightKey !== currentNightKey()) {
@@ -547,6 +590,11 @@ function runBuyGates(go, setPend) {
   if (lineNeedsAsk()) {
     setPend(false);
     askLineConfirm(() => { setPend(true); runBuyGates(go, setPend); });
+    return;
+  }
+  if (labelNeedsAsk()) {
+    setPend(false);
+    askLabelConfirm(() => { setPend(true); runBuyGates(go, setPend); });
     return;
   }
   if (placeConfirmed) { go(); return; }
@@ -795,6 +843,7 @@ function attachGeocode() {
     placeConfirmed = true;      // место привязано человеком — гейт перед оплатой пройден
     hidePlaceGate();
     showEcho(false);
+    hideLabelGate();
     if (attachPlaceLabel.sync) attachPlaceLabel.sync();
     refresh();
   }
@@ -1225,6 +1274,7 @@ function attachPlaceLabel() {
   toggle.addEventListener('click', () => { show(); attachPlaceLabel.sync(); own.focus(); });
   own.addEventListener('input', () => {
     state.placeLabel = own.value.replace(/\s+/g, ' ').trimStart().slice(0, PLACE_LABEL_MAX);
+    labelFor = placeKey(); hideLabelGate();
     refresh();
   });
   own.addEventListener('blur', () => { state.placeLabel = (state.placeLabel || '').trim(); });
