@@ -33,12 +33,16 @@
   .ep-note{border-left:3px solid rgba(255,255,255,.35);padding:8px 14px;margin:1.2rem 0;line-height:1.55}
   .ep-small{font-size:.9rem;opacity:.75;line-height:1.5}
   .ep-small a{color:inherit}
+  .ep-files{display:none;gap:12px;flex-wrap:wrap;margin:1.2rem 0}
+  .ep-files button{font:inherit;font-weight:600;padding:11px 18px;border-radius:6px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:inherit;cursor:pointer}
+  .ep-files button:hover{background:rgba(255,255,255,.2)}
+  .ep-files button:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body class="sm-night">
 <main class="ep-wrap">
   <h1>Your order preview</h1>
-  <p class="ep-lead">Every print is drawn for one night only and shown to you before it goes to print. Enter your Etsy order number (it's in your Etsy receipt, e.g. 1234567890) and the postcode of the delivery address you gave at checkout.</p>
+  <p class="ep-lead">Every print is drawn for one night only and shown to you before it goes to print. Digital files are downloaded here too. Enter your Etsy order number (it's in your Etsy receipt, e.g. 1234567890) and the postcode of the delivery address you gave at checkout.</p>
 
   <form class="ep-form" id="ep-form" autocomplete="off">
     <label>Etsy order number <input id="ep-order" inputmode="numeric" pattern="[0-9 ]*" placeholder="1234567890" required></label>
@@ -51,7 +55,11 @@
     <img id="ep-img" alt="Preview of your personalised print">
     <p class="ep-meta" id="ep-meta"></p>
     <div class="ep-note" id="ep-note"></div>
-    <p class="ep-small">This is a screen preview: colours and fine detail are richer in print. The stars are the real sky over your place at the date and time you gave us.</p>
+    <div class="ep-files" id="ep-files">
+      <button type="button" data-file="png">Download PNG</button>
+      <button type="button" data-file="pdf">Download PDF</button>
+    </div>
+    <p class="ep-small" id="ep-screen">This is a screen preview: colours and fine detail are richer in print. The stars are the real sky over your place at the date and time you gave us.</p>
   </section>
 
   <p class="ep-small">Previews appear within 24 hours of your purchase. Can't see yours yet, or something needs changing? Message us on Etsy — go to <em>Purchases and reviews</em>, open the order and choose <em>Help with order → Message seller</em>. We'll put the print on hold the moment we hear from you.</p>
@@ -62,6 +70,23 @@
   var res = document.getElementById("ep-result"), img = document.getElementById("ep-img");
   var meta = document.getElementById("ep-meta"), note = document.getElementById("ep-note"), btn = document.getElementById("ep-btn");
   function fmt(iso) { try { return new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return iso; } }
+  var files = document.getElementById("ep-files"), screenNote = document.getElementById("ep-screen"), cur = null;
+  files.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-file]");
+    if (!b || !cur) return;
+    var kind = b.getAttribute("data-file");
+    b.disabled = true; st.className = "ep-status"; st.textContent = "Preparing your " + kind.toUpperCase() + "…";
+    fetch("/api/design/etsy-preview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ order: cur.order, postcode: cur.pc, file: kind }) })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.blob(); })
+      .then(function (blob) {
+        var a = document.createElement("a"), u = URL.createObjectURL(blob);
+        a.href = u; a.download = "sky-that-night-" + cur.order + "." + kind;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+        b.disabled = false; st.textContent = "";
+      })
+      .catch(function () { b.disabled = false; st.className = "ep-status err"; st.textContent = "The download didn't start. Please try again in a minute or message us on Etsy."; });
+  });
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var order = document.getElementById("ep-order").value.replace(/\D/g, "");
@@ -74,6 +99,16 @@
         if (x.s === 200 && x.j && x.j.ok) {
           img.src = x.j.image;
           meta.textContent = "Night: " + (x.j.night || "—") + " · Place: " + (x.j.place || "—") + " · Format: " + (x.j.format || "—");
+          var dg = x.j.digital;
+          cur = dg ? { order: order, pc: pc } : null;
+          files.style.display = dg ? "flex" : "none";
+          screenNote.style.display = dg ? "none" : "";
+          Array.prototype.forEach.call(files.querySelectorAll("button"), function (b) { b.style.display = dg && dg.files.indexOf(b.getAttribute("data-file")) >= 0 ? "" : "none"; });
+          if (dg) {
+            note.innerHTML = "<strong>Your file is ready.</strong> PNG for photo labs and home printers, PDF for print shops. Both are " + String(dg.spec || "").replace(/[<>&]/g, "") + ". Nothing will be posted. <strong>Need a change?</strong> Message us on Etsy and we'll redo the file.";
+            res.style.display = "block"; st.textContent = "";
+            return;
+          }
           var after = x.j.print_after ? fmt(x.j.print_after) : "about 25 hours after the preview appeared";
           note.innerHTML = "<strong>Happy with it?</strong> You don't need to do anything — we start printing after <strong>" + after + "</strong> (UK time). " +
             "<strong>Need a change?</strong> Message us on Etsy before then and we'll hold the print.";
