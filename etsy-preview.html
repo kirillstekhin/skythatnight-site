@@ -42,7 +42,7 @@
 <body class="sm-night">
 <main class="ep-wrap">
   <h1>Your order preview</h1>
-  <p class="ep-lead">Every print is drawn for one night only and shown to you before it goes to print. Digital files are downloaded here too. Enter your Etsy order number (it's in your Etsy receipt, e.g. 1234567890) and the postcode of the delivery address you gave at checkout.</p>
+  <p class="ep-lead">Every print is made for you alone and shown to you before it goes to print. Digital files are downloaded here too. Enter your Etsy order number (it's in your Etsy receipt, e.g. 1234567890) and the postcode of the delivery address you gave at checkout.</p>
 
   <form class="ep-form" id="ep-form" autocomplete="off">
     <label>Etsy order number <input id="ep-order" inputmode="numeric" pattern="[0-9 ]*" placeholder="1234567890" required></label>
@@ -59,7 +59,7 @@
       <button type="button" data-file="png">Download PNG</button>
       <button type="button" data-file="pdf">Download PDF</button>
     </div>
-    <p class="ep-small" id="ep-screen">This is a screen preview: colours and fine detail are richer in print. The stars are the real sky over your place at the date and time you gave us.</p>
+    <p class="ep-small" id="ep-screen">This is a screen preview: colours and fine detail are richer in print. Please check the names, dates, times and places: they come from what you gave us at checkout.</p>
   </section>
 
   <p class="ep-small">Previews appear within 24 hours of your purchase. Can't see yours yet, or something needs changing? Message us on Etsy — go to <em>Purchases and reviews</em>, open the order and choose <em>Help with order → Message seller</em>. We'll put the print on hold the moment we hear from you.</p>
@@ -98,7 +98,7 @@
         btn.disabled = false;
         if (x.s === 200 && x.j && x.j.ok) {
           img.src = x.j.image;
-          meta.textContent = "Night: " + (x.j.night || "—") + " · Place: " + (x.j.place || "—") + " · Format: " + (x.j.format || "—");
+          meta.textContent = [["Date", x.j.night], ["Place", x.j.place], ["Format", x.j.format]].filter(function (m) { return m[1]; }).map(function (m) { return m[0] + ": " + m[1]; }).join(" · ");
           var dg = x.j.digital;
           cur = dg ? { order: order, pc: pc } : null;
           files.style.display = dg ? "flex" : "none";
