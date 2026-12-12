@@ -381,7 +381,7 @@ const PRICES = {
    Worker с ним (порядок — в отчёте 11.11): без них Worker отвечает not_on_sale, и кнопка вела бы в
    ошибку. Тестовая сборка (tools/test_storefront.py) показывает кнопку всегда. */
 const DIGITAL_ON_SALE = true;
-const DIGITAL_PRICE = 19.00;
+const DIGITAL_PRICE = 4.99;   // 12.12.2026 владелец: £4.99 везде (было 19.00)
 
 /* Stripe Payment Links — создать 9 LIVE-линков в Stripe Dashboard (см. STRIPE_SETUP.md)
    и вписать сюда. Каждой ссылке добавляется ?client_reference_id=<design code> автоматически.
