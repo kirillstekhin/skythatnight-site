@@ -1194,7 +1194,7 @@ function attachDigital() {
       '<span class="d-what">Digital file \u00b7 PNG 300&nbsp;dpi + PDF \u00b7 <span class="d-size"></span></span></div>' +
       '<button type="button" class="sm-cta sm-digital-buy">Get the digital file</button>' +
       '<p class="d-note">Ready in about 10 minutes: download it right after payment, and we email it too. Print it at home or at any photo shop, or forward it as the gift. ' +
-      'Want something changed? Reply to the email and we redraw it free.</p>';
+      'Want something changed? Reply to the email and we send a corrected file free. By paying you ask us to make the file now and agree that the 14-day right to cancel ends once it is sent.</p>';
     anchor.insertAdjacentElement('beforebegin', box);
     anchor.classList.add('sm-buyrow-second');
     if (!anchor.querySelector('.d-or')) {
@@ -1238,7 +1238,7 @@ function attachDigital() {
     '<p style="margin:.55rem 0 0;font-size:.8rem;line-height:1.5;color:var(--moon-faint,#9aa5b8)">' +
     'A print-ready file of this design, not a printed poster: PNG at 300&nbsp;dpi and PDF, sized ' +
     '<span class="d-size"></span>. Ready in about 10 minutes, by download and by email. Print it at home or at any ' +
-    'photo lab or copy shop. Want something changed? Reply to that email and we redraw it free.</p>';
+    'photo lab or copy shop. Want something changed? Reply to that email and we send a corrected file free. By paying you ask us to make the file now and agree that the 14-day right to cancel ends once it is sent.</p>';
   anchor.insertAdjacentElement('afterend', box);
   }
   renderDigital();
