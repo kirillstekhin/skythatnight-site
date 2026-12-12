@@ -517,7 +517,7 @@
         st.textContent = 'Could not check just now. Your file will arrive by email.'; chk.hidden = false;
       });
     };
-    chk.addEventListener('click', function () { tries = 0; chk.hidden = true; st.textContent = 'Checking\u2026'; poll(); });
+    chk.addEventListener('click', function () { tries = 0; chk.hidden = true; st.textContent = 'Checking…'; poll(); });
     if (sid) poll(); else { st.textContent = 'Your file will arrive by email.'; }
   }
 })();
