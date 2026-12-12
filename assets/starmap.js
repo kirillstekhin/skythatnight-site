@@ -1193,7 +1193,7 @@ function attachDigital() {
       '<div class="d-head"><span class="d-price">\u00a3' + DIGITAL_PRICE.toFixed(2) + '</span>' +
       '<span class="d-what">Digital file \u00b7 PNG 300&nbsp;dpi + PDF \u00b7 <span class="d-size"></span></span></div>' +
       '<button type="button" class="sm-cta sm-digital-buy">Get the digital file</button>' +
-      '<p class="d-note">Emailed within 24 hours. Print it at home or at any photo shop, or forward it as the gift. ' +
+      '<p class="d-note">Ready in about 10 minutes: download it right after payment, and we email it too. Print it at home or at any photo shop, or forward it as the gift. ' +
       'Want something changed? Reply to the email and we redraw it free.</p>';
     anchor.insertAdjacentElement('beforebegin', box);
     anchor.classList.add('sm-buyrow-second');
@@ -1237,7 +1237,7 @@ function attachDigital() {
     'Get the digital file \u2014 \u00a3' + DIGITAL_PRICE.toFixed(2) + '</button>' +
     '<p style="margin:.55rem 0 0;font-size:.8rem;line-height:1.5;color:var(--moon-faint,#9aa5b8)">' +
     'A print-ready file of this design, not a printed poster: PNG at 300&nbsp;dpi and PDF, sized ' +
-    '<span class="d-size"></span>. Emailed within 24 hours, usually the same day. Print it at home or at any ' +
+    '<span class="d-size"></span>. Ready in about 10 minutes, by download and by email. Print it at home or at any ' +
     'photo lab or copy shop. Want something changed? Reply to that email and we redraw it free.</p>';
   anchor.insertAdjacentElement('afterend', box);
   }
@@ -1434,7 +1434,7 @@ function renderXmasBy() {
   }
   if (late) {
     el.textContent = digitalFirst() ? 'Printed posters ordered now will arrive after Christmas.'
-      : 'Too late for Christmas post? The digital file below is emailed within 24 hours.';
+      : 'Too late for Christmas post? The digital file below is ready in about 10 minutes.';
     el.hidden = false;
     return;
   }
