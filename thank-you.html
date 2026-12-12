@@ -256,6 +256,11 @@
 @media (max-width:760px){ .ty-steps { grid-template-columns:1fr; } }
 .ty-steps[hidden] { display:none; }
 #ty-digital { grid-template-columns:1fr; max-width:36rem; }
+.ty-file { margin-top:1.1rem; }
+.ty-file-st { font-family:var(--sans); font-size:.9rem; color:var(--gold); margin:0 0 .8rem; }
+.ty-file-dl { display:flex; gap:.7rem; flex-wrap:wrap; }
+.ty-file-dl .sm-cta { padding:.85rem 1.5rem; }
+.ty-cta-2 { background:transparent !important; color:var(--gold) !important; border:1px solid var(--gold) !important; }
 .ty-step { padding:1.3rem 1.4rem; border:1px solid rgba(201,169,97,.2); border-radius:3px; }
 .ty-step-n { font-family:var(--sans); font-size:.72rem; letter-spacing:.28em; text-transform:uppercase;
   color:var(--gold); margin-bottom:.6rem; }
@@ -356,6 +361,14 @@
         <p>We render your night at print resolution and email you a PNG (300&nbsp;dpi) and a PDF
         within 24 hours. Nothing is printed or posted &mdash; print it at home or at any print shop.
         Want a change? Reply to that email and we will send a corrected file free.</p>
+        <div class="ty-file" id="ty-file">
+          <p class="ty-file-st" id="ty-file-st" aria-live="polite">Preparing your file&hellip; this usually takes 2&ndash;3 minutes.</p>
+          <div class="ty-file-dl" id="ty-file-dl" hidden>
+            <a class="sm-cta" id="ty-dl-png" href="#">Download PNG</a>
+            <a class="sm-cta ty-cta-2" id="ty-dl-pdf" href="#">Download PDF</a>
+          </div>
+          <button type="button" class="sm-cta" id="ty-file-check" hidden>Check my file</button>
+        </div>
       </div>
     </div>
     <div class="ty-steps" id="ty-print">
@@ -382,7 +395,7 @@
     specification it is exempt from change-of-mind returns, but if it arrives damaged or not as
     ordered we reprint it free. See <a href="delivery.html">Delivery &amp; Returns</a>.</p>
 
-    <a class="sm-cta" href="./">Design another night</a>
+    <a class="sm-cta" id="ty-again" href="./">Design another night</a>
   </div>
 </section>
 
@@ -477,7 +490,35 @@
     document.getElementById('ty-print').hidden = true;
     document.getElementById('ty-digital').hidden = false;
     var lead = document.querySelector('.ty-lead');
-    if (lead) lead.textContent = 'Payment received — thank you. Your digital file is being rendered for the exact date, time and place you chose. A confirmation is on its way to your email.';
+    if (lead) lead.textContent = 'Payment received — thank you. Your digital file is being rendered for the exact date, time and place you chose. You can download it right here in a few minutes, and we email it to you too.';
+    /* 12.12.2026 владелец: вместо «Design another night» — забрать свой файл прямо здесь.
+       /api/design/digital-file отдаёт состояние (rendering/review/ready) и сам файл по id оплаченной сессии. */
+    var again = document.getElementById('ty-again'); if (again) again.hidden = true;
+    var st = document.getElementById('ty-file-st'), dl = document.getElementById('ty-file-dl'),
+        chk = document.getElementById('ty-file-check');
+    var api = '/api/design/digital-file?session_id=' + encodeURIComponent(sid || '');
+    document.getElementById('ty-dl-png').href = api + '&f=png';
+    document.getElementById('ty-dl-pdf').href = api + '&f=pdf';
+    var tries = 0, timer = null;
+    var poll = function () {
+      tries++;
+      fetch(api, { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.state === 'ready') {
+          st.textContent = 'Your file is ready. It is in your inbox too.';
+          dl.hidden = false; chk.hidden = true; return;
+        }
+        if (d.state === 'review') {
+          st.textContent = 'We are double-checking one detail of your order and will email your file shortly.';
+          chk.hidden = true; return;
+        }
+        if (tries < 40) { timer = setTimeout(poll, 15000); }
+        else { st.textContent = 'Still preparing. Check again in a minute, or look in your inbox.'; chk.hidden = false; }
+      }).catch(function () {
+        st.textContent = 'Could not check just now. Your file will arrive by email.'; chk.hidden = false;
+      });
+    };
+    chk.addEventListener('click', function () { tries = 0; chk.hidden = true; st.textContent = 'Checking\u2026'; poll(); });
+    if (sid) poll(); else { st.textContent = 'Your file will arrive by email.'; }
   }
 })();
 </script>
