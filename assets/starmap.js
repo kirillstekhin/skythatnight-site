@@ -1224,9 +1224,8 @@ function attachDigital() {
         '.sm-digital-first .sm-digital-buy{width:100%}' +
         '.sm-digital-first .d-note{margin:.7rem 0 0;font-size:.8rem;line-height:1.5;color:var(--moon-faint,#9aa5b8)}' +
         '.sm-buyrow-second .d-or{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--moon-faint,#9aa5b8);margin-bottom:.35rem}' +
-        '.sm-buyrow-second #sm-price{font-size:1.6rem}' +
-        '.sm-buyrow-second #sm-buy{background:transparent;color:var(--gold,#c9a961);border:1px solid rgba(201,169,97,.6)}' +
-        '.sm-buyrow-second #sm-buy:hover{background:rgba(201,169,97,.1)}';
+        '.sm-buyrow-second #sm-price{font-size:1.6rem}';
+  /* 12.12: «Buy this sky» тоже золотая (владелец: «это всё же тоже золотой оставь») */
       document.head.appendChild(st);
     }
   } else {
