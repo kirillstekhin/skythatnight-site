@@ -58,6 +58,7 @@
     <div class="ep-files" id="ep-files">
       <button type="button" data-file="png">Download PNG</button>
       <button type="button" data-file="pdf">Download PDF</button>
+      <button type="button" data-file="a4">Download A4 PDF (home printer)</button>
     </div>
     <p class="ep-small" id="ep-screen">This is a screen preview: colours and fine detail are richer in print. Please check the names, dates, times and places: they come from what you gave us at checkout.</p>
   </section>
@@ -80,7 +81,7 @@
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.blob(); })
       .then(function (blob) {
         var a = document.createElement("a"), u = URL.createObjectURL(blob);
-        a.href = u; a.download = "sky-that-night-" + cur.order + "." + kind;
+        a.href = u; a.download = "sky-that-night-" + cur.order + (kind === "a4" ? "-a4.pdf" : "." + kind);
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
         b.disabled = false; st.textContent = "";
