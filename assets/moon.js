@@ -993,7 +993,7 @@ function attachDigital() {
   renderDigital();
   /* плашка «Too late for Christmas post?» ведёт сюда: на странице с конфигуратором — к этой кнопке, без перехода */
   document.querySelectorAll('.sm-xbar a[data-digital]').forEach(a => a.setAttribute('href', '#sm-digital'));
-  if (location.hash === '#sm-digital') setTimeout(() => box.scrollIntoView({ block: 'center' }), 300);
+  if (location.hash === '#sm-digital' && !window.sknLandDate) setTimeout(() => box.scrollIntoView({ block: 'center' }), 300);
   const btn = box.querySelector('.sm-digital-buy');
   const LABEL = btn.textContent;
   let pending = false;
