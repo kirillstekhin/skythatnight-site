@@ -30,13 +30,15 @@
     if (!panel || !row || document.querySelector('.sm-land-digital')) return;
     var box = document.createElement('div');
     box.className = 'sm-land-digital';
-    box.style.cssText = 'margin:0 0 1rem;padding:.8rem 1rem;border:1px solid var(--gold,#c9a961);border-radius:3px;' +
+    box.style.cssText = 'margin:0 0 .8rem;padding:.65rem .9rem;border:1px solid var(--gold,#c9a961);border-radius:3px;' +
       'background:rgba(201,169,97,.08);font-family:var(--sans);line-height:1.45';
     box.innerHTML = '<div style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#c9a961);margin-bottom:.25rem">' +
       'Printable digital file · £4.99</div>' +
-      '<div style="font-size:.9rem;color:var(--moon-sub,#c8cfdc)">Enter the date and ' + (P === 'moon' ? 'place' : 'town') +
-      ' below, then tap “Get the digital file”. Ready in about 10 minutes.</div>';
+      '<div style="font-size:.9rem;color:var(--moon-sub,#c8cfdc)">Pick your date and ' + (P === 'moon' ? 'place' : 'town') +
+      ' below. The poster above is only an example.</div>' +
+      '<div style="font-size:.78rem;color:var(--moon-faint,#9aa5b8);margin-top:.25rem">PNG 300 dpi + PDF · ready in about 10 minutes</div>';
     row.insertAdjacentElement('beforebegin', box);
+    blankDate(date);
     /* на телефоне сверху липнут шапка и мини-превью постера: ставим строку под шапку, потом, если её
        накрыла липкая полоса, сдвигаем на величину перекрытия (у Луны превью отлипает у конца блока) */
     function cover() {
@@ -53,10 +55,43 @@
       var hd = document.querySelector('header');
       var hh = hd ? hd.getBoundingClientRect().height : 0;
       window.scrollTo({ top: box.getBoundingClientRect().top + window.pageYOffset - hh - 8 });
-      setTimeout(function () { var w = cover(); if (w > 0) window.scrollBy(0, -w); }, 60);
+      setTimeout(function () {
+        var w = cover(); if (w > 0) window.scrollBy(0, -w);
+        /* поле даты не должно прятаться под баннером cookie внизу экрана; строку при этом не уводим под шапку */
+        var bn = document.getElementById('skn-consent'), d = document.getElementById('sm-date');
+        if (!bn || !d || !bn.offsetHeight) return;
+        var over = d.getBoundingClientRect().bottom + 10 - bn.getBoundingClientRect().top;
+        var room = box.getBoundingClientRect().top - hh - 8;
+        if (over > 0) {
+          window.scrollBy(0, Math.min(over, Math.max(0, room)));
+          var back = cover(); if (back > 0) window.scrollBy(0, -back);   /* липкое превью важнее: строка должна быть видна */
+        }
+      }, 60);
     }
     setTimeout(go, 350);
     setTimeout(go, 1200);                     /* превью дорисовывается и сдвигает форму */
+  }
+  /* 16.12 (владелец: «да»): из 49 заходов из рекламы дату не поменял никто — поле открывалось с демо-ночью
+     19.06.2021 и выглядело заполненным. При заходе из рекламы поле пустое и подсвечено, пока человек не выберет
+     дату. Состояние конструктора не трогаем: нажал «купить», не выбрав дату, — сработает штатное окно
+     «Is this your night?» (DEFAULT_NIGHT в starmap.js / moon.js) с датой примера, молча она в оплату не уйдёт. */
+  function blankDate(date) {
+    if (!document.getElementById('sm-land-css')) {
+      var st = document.createElement('style');
+      st.id = 'sm-land-css';
+      st.textContent = '#sm-date.sm-land-empty{outline:2px solid var(--gold,#c9a961);outline-offset:2px;min-height:2.9rem;' +
+        'animation:sm-land-pulse 1.6s ease-in-out 3}' +
+        '@keyframes sm-land-pulse{50%{outline-color:rgba(201,169,97,.25)}}' +
+        '@media (prefers-reduced-motion:reduce){#sm-date.sm-land-empty{animation:none}}';
+      document.head.appendChild(st);
+    }
+    var tries = 0, touched = false;
+    date.addEventListener('change', function () { touched = true; if (date.value) date.classList.remove('sm-land-empty'); });
+    /* конструктор ставит дату примера после загрузки каталога — ждём её и только тогда очищаем */
+    var t = setInterval(function () {
+      if (touched || ++tries > 60) { clearInterval(t); return; }
+      if (date.value) { clearInterval(t); date.value = ''; date.classList.add('sm-land-empty'); }
+    }, 100);
   }
   function watchDigital() {
     var tries = 0;
