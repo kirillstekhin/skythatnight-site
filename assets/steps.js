@@ -68,8 +68,12 @@
         }
       }, 60);
     }
+    var moved = false;                        /* человек сам листнул/коснулся — второй скачок не делаем (Codex 16.12) */
+    ['touchstart', 'wheel', 'keydown', 'focusin'].forEach(function (t) {
+      window.addEventListener(t, function () { moved = true; }, { once: true, passive: true, capture: true });
+    });
     setTimeout(go, 350);
-    setTimeout(go, 1200);                     /* превью дорисовывается и сдвигает форму */
+    setTimeout(function () { if (!moved) go(); }, 1200);   /* превью дорисовывается и сдвигает форму */
   }
   /* 16.12 (владелец: «да»): из 49 заходов из рекламы дату не поменял никто — поле открывалось с демо-ночью
      19.06.2021 и выглядело заполненным. При заходе из рекламы поле пустое и подсвечено, пока человек не выберет
@@ -110,11 +114,41 @@
     ev('land');
     if (DIG) landHint();
     watchDigital();
-    document.addEventListener('change', function (e) {
-      if (e.isTrusted && e.target && e.target.id === 'sm-date') ev('date');
-    }, true);
+    ['change', 'input'].forEach(function (t) {
+      document.addEventListener(t, function (e) {
+        if (e.isTrusted && e.target && e.target.id === 'sm-date' && e.target.value) ev('date');
+      }, true);
+    });
     document.addEventListener('input', function (e) {
       if (e.isTrusted && e.target && e.target.id === 'sm-place') ev('place');
+    }, true);
+    /* ⛔16.12 (нашёл Codex): при пустом поле даты конструктор всё ещё держит ночь-пример 19.06.2021, а если
+       человек поменял только время, окно «Is this your night?» не всплывает (isDefaultNight сравнивает и время) —
+       файл ушёл бы в оплату с чужой датой. Пока поле даты пустое, кнопки покупки не работают и просят дату. */
+    document.addEventListener('click', function (e) {
+      if (!DIG || !e.target || !e.target.closest) return;
+      var b = e.target.closest('.sm-digital-buy, #sm-buy');
+      var d = document.getElementById('sm-date');
+      if (!b || !d || d.value) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      var n = document.querySelector('.sm-land-need');
+      if (!n) {
+        n = document.createElement('div');
+        n.className = 'sm-land-need'; n.setAttribute('role', 'alert');
+        n.style.cssText = 'margin:.35rem 0 0;font-size:.85rem;color:var(--gold,#c9a961);font-family:var(--sans)';
+        n.textContent = 'Choose your date first, then tap again.';
+        var row = d.closest('.sm-row2') || d.parentNode;
+        row.insertAdjacentElement('afterend', n);
+      }
+      n.hidden = false;
+      d.classList.add('sm-land-empty');
+      d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      try { d.focus(); } catch (x) {}
+    }, true);
+    document.addEventListener('change', function (e) {
+      if (e.target && e.target.id === 'sm-date' && e.target.value) {
+        var n = document.querySelector('.sm-land-need'); if (n) n.hidden = true;
+      }
     }, true);
     document.addEventListener('click', function (e) {
       if (!e.isTrusted || !e.target || !e.target.closest) return;
