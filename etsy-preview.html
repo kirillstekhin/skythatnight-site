@@ -61,6 +61,8 @@
       <button type="button" data-file="a4">Download A4 PDF (home printer)</button>
       <button type="button" data-file="letter">Download US Letter PDF (home printer)</button>
     </div>
+    <div class="ep-note" id="ep-reading" style="display:none"><strong>A gift with your print: your birth chart reading.</strong> A PDF about your Sun, Moon, planets and the petals in your design, to keep or print at home.
+      <div class="ep-files" style="display:flex;margin:.8rem 0 .2rem"><button type="button" data-file="reading">Download your reading (PDF)</button></div></div>
     <p class="ep-small" id="ep-screen">This is a screen preview: colours and fine detail are richer in print. Please check the names, dates, times and places: they come from what you gave us at checkout.</p>
   </section>
 
@@ -73,16 +75,17 @@
   var meta = document.getElementById("ep-meta"), note = document.getElementById("ep-note"), btn = document.getElementById("ep-btn");
   function fmt(iso) { try { return new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return iso; } }
   var files = document.getElementById("ep-files"), screenNote = document.getElementById("ep-screen"), cur = null;
-  files.addEventListener("click", function (ev) {
+  var reading = document.getElementById("ep-reading");
+  res.addEventListener("click", function (ev) {
     var b = ev.target.closest("button[data-file]");
     if (!b || !cur) return;
     var kind = b.getAttribute("data-file");
-    b.disabled = true; st.className = "ep-status"; st.textContent = "Preparing your " + kind.toUpperCase() + "…";
+    b.disabled = true; st.className = "ep-status"; st.textContent = "Preparing your " + (kind === "reading" ? "reading" : kind.toUpperCase()) + "…";
     fetch("/api/design/etsy-preview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ order: cur.order, postcode: cur.pc, file: kind }) })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.blob(); })
       .then(function (blob) {
         var a = document.createElement("a"), u = URL.createObjectURL(blob);
-        a.href = u; a.download = "sky-that-night-" + cur.order + (kind === "a4" ? "-a4.pdf" : kind === "letter" ? "-letter.pdf" : "." + kind);
+        a.href = u; a.download = "sky-that-night-" + cur.order + (kind === "a4" ? "-a4.pdf" : kind === "letter" ? "-letter.pdf" : kind === "reading" ? "-birth-chart-reading.pdf" : "." + kind);
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
         b.disabled = false; st.textContent = "";
@@ -102,7 +105,8 @@
           img.src = x.j.image;
           meta.textContent = [["Date", x.j.night], ["Place", x.j.place], ["Format", x.j.format]].filter(function (m) { return m[1]; }).map(function (m) { return m[0] + ": " + m[1]; }).join(" · ");
           var dg = x.j.digital;
-          cur = dg ? { order: order, pc: pc } : null;
+          cur = dg || x.j.reading ? { order: order, pc: pc } : null;
+          reading.style.display = x.j.reading ? "" : "none";
           files.style.display = dg ? "flex" : "none";
           screenNote.style.display = dg ? "none" : "";
           Array.prototype.forEach.call(files.querySelectorAll("button"), function (b) { b.style.display = dg && dg.files.indexOf(b.getAttribute("data-file")) >= 0 ? "" : "none"; });
