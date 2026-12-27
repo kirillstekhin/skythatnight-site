@@ -244,6 +244,7 @@
 .sm-pg-fmt { font-family:var(--serif); font-size:1.05rem; color:var(--moon); }
 .sm-pg-size { font-family:var(--sans); font-weight:300; font-size:.85rem; color:var(--moon-sub); }
 .sm-pg-price { font-family:var(--serif); font-size:1.15rem; color:var(--gold); margin-left:auto; }
+@media (min-width:861px) and (max-width:1140px){ #main-nav { gap:1.1rem; } #main-nav a { margin-left:0; margin-right:0; } }
 
 /* famous nights */
 .fn-hero { padding: clamp(2.4rem,5vw,4.5rem) 0 clamp(1.5rem,3vw,2.5rem); position:relative; overflow:hidden; }
@@ -337,7 +338,8 @@
     </a>
     <button class="mobile-menu-btn" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false" onclick="var n=document.getElementById('main-nav');var o=n.classList.toggle('open');this.classList.toggle('active',o);this.setAttribute('aria-expanded',o)">&#9776;</button>
     <nav class="nav" id="main-nav">
-      <a href="occasion-christmas.html" class="nav-xmas">Christmas gifts</a>
+      <a href="occasion-met.html">Valentine's gifts</a>
+      <a href="occasion-anniversary.html">Anniversaries</a>
       <a href="./#design">Design yours</a>
       <a href="famous-nights.html">Famous Nights</a>
       <a href="./#faq">FAQ</a>
