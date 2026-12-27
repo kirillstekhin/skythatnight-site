@@ -308,7 +308,11 @@
 @media (max-width:860px){
   .occ-hero .container > div:first-child { order:2; }
   .occ-hero .container > div:last-child { order:1; }
-  .occ-hero .container > div:last-child img { max-width:420px; margin:0 auto; }
+  .occ-hero { padding-top:1.1rem; }
+  .occ-hero .container { gap:1.2rem; }
+  .occ-hero .container > div:last-child img { max-width:300px; margin:0 auto; }
+  .occ-hero .occ-back { display:none; }
+  .occ-hero .occ-story { margin-bottom:1.2rem; }
 }
 .sm-more { margin:0 0 1.15rem; border:1px solid rgba(201,169,97,.22); border-radius:3px; padding:.15rem .85rem .2rem; }
 .sm-more summary { cursor:pointer; font-family:var(--sans); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--moon-faint); padding:.65rem 0; list-style:none; }
@@ -322,6 +326,19 @@
 .sm-buy-review .stars { color:var(--gold); letter-spacing:.08em; margin-right:.35rem; }
 .sm-buy-review span { color:var(--moon-faint); }
 .sm-buy-when { font-size:.8rem; color:var(--moon-faint); margin:0; }
+.occ-about p { font-family:var(--sans); font-weight:300; font-size:.98rem; line-height:1.7; color:var(--moon-sub); max-width:44rem; margin:1.1rem 0 0; }
+.occ-about a { color:var(--gold); text-underline-offset:3px; }
+.occ-about h3 { font-family:var(--serif); font-weight:500; font-size:1.2rem; color:var(--moon); margin:1.8rem 0 .4rem; }
+.occ-about .occ-dates { display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem; margin-top:1.4rem; max-width:52rem; }
+.occ-about .occ-date { display:block; border:1px solid rgba(201,169,97,.25); border-radius:4px; padding:.9rem 1.1rem; }
+.occ-about .occ-date span { display:block; font-family:var(--sans); font-size:.8rem; color:var(--moon-sub); }
+.occ-about .occ-date strong { display:block; font-family:var(--serif); font-weight:500; font-size:1.25rem; color:var(--gold); margin-top:.2rem; }
+.occ-lines { list-style:none; display:flex; flex-wrap:wrap; gap:.6rem; padding:0; margin:1rem 0 0; }
+.occ-lines li { font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--moon); border:1px solid rgba(201,169,97,.25); border-radius:3px; padding:.45rem .8rem; }
+.occ-years { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem; }
+.occ-years p { margin-top:0; }
+@media (max-width:860px){ .occ-years { grid-template-columns:1fr 1fr; } }
+@media (max-width:640px){ .occ-about .occ-dates, .occ-years { grid-template-columns:1fr; } .occ-years { gap:0; } }
 
 /* Christmas-only layout; other occasion pages keep their current design. */
 [data-xmas][hidden] { display:none !important; }
@@ -427,7 +444,7 @@
     </a>
     <button class="mobile-menu-btn" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false" onclick="var n=document.getElementById('main-nav');var o=n.classList.toggle('open');this.classList.toggle('active',o);this.setAttribute('aria-expanded',o)">&#9776;</button>
     <nav class="nav" id="main-nav">
-      <a href="occasion-met.html">Valentine's gifts</a>
+      <a href="occasion-valentines.html">Valentine's gifts</a>
       <a href="occasion-anniversary.html">Anniversaries</a>
       <a href="./#design">Design yours</a>
       <a href="./#craft">How it works</a>
@@ -496,8 +513,17 @@
         <label for="sm-dedication">Name or a short message <span style="text-transform:none;letter-spacing:0;">(up to 40 characters)</span></label>
         <input type="text" id="sm-dedication" maxlength="40" placeholder="e.g. Our first Christmas · The night we met">
       </div>
+      <div class="sm-field">
+        <label>Format</label>
+        <button class="sm-format active" data-frametype="print">Print only <span class="f-price"></span></button>
+        <button class="sm-format" data-frametype="classic">Classic frame <span class="f-price"></span></button>
+      </div>
+      <div class="sm-field" id="sm-frame-colors">
+        <label>Frame</label>
+        <span id="sm-frame-color-row"></span>
+      </div>
       <details class="sm-more">
-        <summary>Style, size and frame</summary>
+        <summary>Theme and size</summary>
       <div class="sm-field">
         <label>Theme</label>
         <div class="sm-swatches">
@@ -513,15 +539,6 @@
         <button class="sm-frame-color sm-size active" data-size="3040">30×40&nbsp;cm</button>
         <button class="sm-frame-color sm-size" data-size="4050">40×50&nbsp;cm</button>
         <button class="sm-frame-color sm-size" data-size="5070">50×70&nbsp;cm</button>
-      </div>
-      <div class="sm-field">
-        <label>Format</label>
-        <button class="sm-format active" data-frametype="print">Print only <span class="f-price"></span></button>
-        <button class="sm-format" data-frametype="classic">Classic frame <span class="f-price"></span></button>
-      </div>
-      <div class="sm-field" id="sm-frame-colors">
-        <label>Frame</label>
-        <span id="sm-frame-color-row"></span>
       </div>
       </details>
       <div class="sm-buyrow">
@@ -592,7 +609,7 @@
       <details class="occ-faq"><summary>How long does delivery take?</summary><p>Free UK and US delivery, dispatched in 3 to 6 working days. A tracking number is emailed the moment your parcel leaves us.</p></details>
       <details class="occ-faq"><summary>Can I return it?</summary><p>Because each map is made to order to your exact date, place and wording, it's exempt from the usual change-of-mind return — so please check every detail before you order. You're still fully protected if anything's wrong: if it arrives faulty, damaged or not as described, email us within 30 days for a full refund or free replacement, return postage on us.</p></details>
     </div>
-    <p class="faq-more" style="margin-top:1.6rem;font-family:var(--sans);font-size:.9rem;line-height:1.7">More answers: <a href="personalised-star-map-gift-uk.html">Personalised star map gift UK: how it works and delivery by Christmas</a> · <a href="star-map-christmas-gift.html">Ordering a star map for Christmas</a> · <a href="star-map-gift-ideas.html">Star map gift ideas</a> · <a href="star-map-accuracy.html">How accurate is a star map?</a> · <a href="star-map-date-and-time.html">Which date and time?</a></p>
+    <p class="faq-more" style="margin-top:1.6rem;font-family:var(--sans);font-size:.9rem;line-height:1.7">More answers: <a href="personalised-star-map-gift-uk.html">Personalised star map gift UK: how it works, sizes and delivery</a> · <a href="star-map-christmas-gift.html">Ordering a star map for Christmas</a> · <a href="star-map-gift-ideas.html">Star map gift ideas</a> · <a href="star-map-accuracy.html">How accurate is a star map?</a> · <a href="star-map-date-and-time.html">Which date and time?</a></p>
   </div>
 </section>
 <div class="occ-lightbox" id="occ-lightbox" hidden role="dialog" aria-label="Image viewer">
@@ -637,8 +654,8 @@
     <div class="occ-more-grid">
       <a href="occasion-met.html"><figure><img src="assets/starmap/props-met.jpg" alt="The night you met star map mockup" loading="lazy"><figcaption>The night you met</figcaption></figure></a>
       <a href="occasion-wedding.html"><figure><img src="assets/starmap/props-wedding.jpg" alt="A wedding sky star map mockup" loading="lazy"><figcaption>A wedding sky</figcaption></figure></a>
-      <a href="occasion-born.html"><figure><img src="assets/starmap/props-born.jpg" alt="The night they were born star map mockup" loading="lazy"><figcaption>The night they were born</figcaption></figure></a>
-      <a href="occasion-anniversary.html"><figure><img src="assets/starmap/props-wedding-couple.jpg" alt="An anniversary star map mockup" loading="lazy"><figcaption>An anniversary</figcaption></figure></a>
+      <a href="occasion-born.html"><figure><img src="assets/starmap/props-born-2.jpg" alt="The night they were born star map mockup" loading="lazy"><figcaption>The night they were born</figcaption></figure></a>
+      <a href="occasion-anniversary.html"><figure><img src="assets/starmap/props-anniversary-2.jpg" alt="An anniversary star map mockup" loading="lazy"><figcaption>An anniversary</figcaption></figure></a>
     </div>
   </div>
 </section>
@@ -707,7 +724,7 @@
 })();
 </script>
 <script src="assets/attr.js?v=10" defer></script>
-<script src="assets/starmap.js?v=58" defer></script>
+<script src="assets/starmap.js?v=60" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "37e86f27b7714771b7bce229313bee6b"}'></script>
 <!-- SKN_GTAG_BAR:START — генерится gen_gtag.py, РУКАМИ НЕ ПРАВИТЬ. -->
 <div class="skn-consent" id="skn-consent" role="region" aria-label="Cookie choice">

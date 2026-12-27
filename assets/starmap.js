@@ -386,8 +386,9 @@ const DIGITAL_PRICE = 4.99;   // 12.12.2026 владелец: £4.99 везде 
    потом уберём»). До даты ниже цифровой файл — главная золотая кнопка НАД ценой печати, печать —
    второстепенная кнопка-контур. После даты — прежний вид (кнопка цифры под «Buy»). Убрать раньше —
    поставить прошедшую дату. */
-const DIGITAL_FIRST_UNTIL = '2026-12-25T00:00:00Z';
-const digitalFirst = () => DIGITAL_ON_SALE && Date.now() < Date.parse(DIGITAL_FIRST_UNTIL);
+/* сезон: блок цифры встаёт НАД печатной покупкой, когда печатный постер к празднику уже не успеть (даты — xmas_bar.py) */
+const DIGITAL_FIRST_FROM = '2027-01-29T00:00:00Z', DIGITAL_FIRST_UNTIL = '2027-02-15T00:00:00Z';
+const digitalFirst = () => DIGITAL_ON_SALE && !!document.querySelector('.sm-xbar[data-season]') && Date.now() >= Date.parse(DIGITAL_FIRST_FROM) && Date.now() < Date.parse(DIGITAL_FIRST_UNTIL);
 
 /* Stripe Payment Links — создать 9 LIVE-линков в Stripe Dashboard (см. STRIPE_SETUP.md)
    и вписать сюда. Каждой ссылке добавляется ?client_reference_id=<design code> автоматически.
@@ -440,7 +441,8 @@ let placeGateBox = null, placeGateGo = null;
    после подтверждения — спрашиваем снова. Подпись в design-код не входит: с 11.10.2026 она едет в
    запись дизайна (хранилище, attr.js navigateViaDesign) ровно как в превью — окно так и говорит;
    лишь при откате на Payment Link (Function недоступна) её печатает поле «Dedication line» в Stripe. */
-let samplePreset = false;
+let samplePreset = false, sampleWas = {};
+const sampleLeft = () => samplePreset && ['dateStr', 'place', 'dedication'].some(k => state[k] === sampleWas[k]);
 let nightKey = null;
 let nightGateBox = null, nightGateGo = null;
 const currentNightKey = () => [state.dateStr, state.timeStr, state.place, state.placeLabel || '', state.dedication].join('|');
@@ -588,7 +590,7 @@ function askLabelConfirm(onKeep) {
 /* Вопросы перед оплатой — по очереди: ночь (если она по умолчанию/пример), строка, подпись места, место.
    Каждый ждёт человека: кнопка на это время живая (setPend(false)). */
 function runBuyGates(go, setPend) {
-  if ((samplePreset || isDefaultNight()) && nightKey !== currentNightKey()) {
+  if ((sampleLeft() || isDefaultNight()) && nightKey !== currentNightKey()) {
     setPend(false);
     askNightConfirm(() => { setPend(true); runBuyGates(go, setPend); });
     return;
@@ -1167,17 +1169,6 @@ function renderDigital() {
   const s = document.querySelector('#sm-digital .d-size');
   if (s) s.textContent = (SIZE_CM[state.size] || '30x40').replace('x', '\u00d7') + '\u00a0cm';
 }
-/* ёлка из звёзд, как созвездие на наших картах, в углу блока цифры (12.12.2026, владелец выбрал вариант C:
-   «чтобы было понятно, что не успевает к Рождеству») */
-function digitalDeco() {
-  return '<svg class="d-deco" viewBox="0 0 110 118" aria-hidden="true">' +
-    '<g stroke="#c9a961" stroke-opacity=".55" stroke-width=".9" fill="none">' +
-    '<path d="M60 22 L44 48 L76 48 Z"/><path d="M60 40 L38 72 L82 72 Z"/><path d="M60 62 L32 98 L88 98 Z"/><path d="M60 98 L60 108"/></g>' +
-    '<g fill="#f4e6bd"><circle cx="44" cy="48" r="1.8"/><circle cx="76" cy="48" r="1.8"/><circle cx="38" cy="72" r="2"/>' +
-    '<circle cx="82" cy="72" r="2"/><circle cx="32" cy="98" r="2.2"/><circle cx="88" cy="98" r="2.2"/><circle cx="60" cy="40" r="1.4"/>' +
-    '<circle cx="60" cy="62" r="1.4"/><circle cx="60" cy="108" r="1.6"/></g>' +
-    '<path class="top" d="M60 10 l2.6 7 7.4 .3 -5.8 4.6 2 7.1 -6.2 -4.1 -6.2 4.1 2 -7.1 -5.8 -4.6 7.4 -.3z" fill="#e7c978"/></svg>';
-}
 function attachDigital() {
   const on = DIGITAL_ON_SALE || (typeof window !== 'undefined' && window.SKN_TEST_BUILD === true);
   const first = digitalFirst() && document.querySelector('.sm-buyrow');
@@ -1188,12 +1179,11 @@ function attachDigital() {
   if (first) {
     box.className = 'sm-digital-first';
     box.innerHTML =
-      digitalDeco() +
-      '<div class="d-eyebrow">Too late for Christmas post? Get it by email</div>' +
+      '<div class="d-eyebrow">Too late for Valentine\u2019s post? Get it by email</div>' +
       '<div class="d-head"><span class="d-price">\u00a3' + DIGITAL_PRICE.toFixed(2) + '</span>' +
       '<span class="d-what">Digital file \u00b7 PNG 300&nbsp;dpi + PDF \u00b7 <span class="d-size"></span></span></div>' +
       '<button type="button" class="sm-cta sm-digital-buy">Get the digital file</button>' +
-      '<p class="d-note">Ready in about 10 minutes: download it right after payment, and we email it too. Print it at home or at any photo shop, or forward it as the gift. ' +
+      '<p class="d-note">Ready in about 10 minutes, by download and by email. Print it at home or at any photo shop, or forward it as the gift. ' +
       'Want something changed? Reply to the email and we send a corrected file free. By paying you ask us to make the file now and agree that the 14-day right to cancel ends once it is sent.</p>';
     anchor.insertAdjacentElement('beforebegin', box);
     anchor.classList.add('sm-buyrow-second');
@@ -1209,14 +1199,8 @@ function attachDigital() {
       st.textContent =
         '.sm-digital-first{position:relative;overflow:hidden;margin:0 0 1.6rem;padding:1.2rem 1.2rem 1.1rem;border:1px solid var(--gold,#c9a961);border-radius:3px;' +
         'background:rgba(201,169,97,.07);font-family:var(--sans)}' +
-        '.sm-digital-first .d-deco{position:absolute;top:0;right:4px;width:110px;height:118px;pointer-events:none}' +
-        '.sm-digital-first .d-deco .top{transform-origin:60px 19px;animation:skn-twinkle 3.2s ease-in-out infinite}' +
-        '@keyframes skn-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(.88)}}' +
-        '@media (prefers-reduced-motion:reduce){.sm-digital-first .d-deco .top{animation:none}}' +
         '.sm-digital-first .d-head,.sm-digital-first .d-eyebrow{position:relative}' +
-        '.sm-digital-first .d-eyebrow{padding-right:6.5rem}' +
         '.sm-digital-first .d-what{flex-basis:100%}' +
-        '@media (max-width:480px){.sm-digital-first .d-deco{width:88px;height:95px}.sm-digital-first .d-eyebrow{padding-right:5.2rem}}' +
         '.sm-digital-first .d-eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#c9a961);margin-bottom:.5rem}' +
         '.sm-digital-first .d-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.9rem}' +
         '.sm-digital-first .d-price{font-family:var(--serif);font-size:2.3rem;color:var(--moon,#f4f1ea);line-height:1}' +
@@ -1242,7 +1226,7 @@ function attachDigital() {
   anchor.insertAdjacentElement('afterend', box);
   }
   renderDigital();
-  /* плашка «Too late for Christmas post?» ведёт сюда: на странице с конфигуратором — к этой кнопке, без перехода */
+  /* плашка «Too late for … post?» ведёт сюда: на странице с конфигуратором — к этой кнопке, без перехода */
   document.querySelectorAll('.sm-xbar a[data-digital]').forEach(a => a.setAttribute('href', '#sm-digital'));
   if (location.hash === '#sm-digital' && !window.sknLandDate) setTimeout(() => box.scrollIntoView({ block: 'center' }), 300);
   const btn = box.querySelector('.sm-digital-buy');
@@ -1355,7 +1339,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (window.SM_PRESET) {
     const { sample, ...preset } = window.SM_PRESET;
     Object.assign(state, preset);
-    samplePreset = !!sample;
+    samplePreset = !!sample; sampleWas = preset;
     /* night-страницы пресетят место осознанно (место события) — это выбор автора страницы, гейт не
        нужен. Страницы поводов ставят ПРИМЕР (sample: true) — его покупатель подтверждает сам. */
     if (!samplePreset && ('place' in preset || 'lat' in preset)) placeConfirmed = true;
@@ -1409,39 +1393,30 @@ window.SM_RESET_OWN = function () {
   setTimeout(function () { var pl = document.getElementById('sm-place'); if (pl) pl.focus(); }, 600);
 };
 
-/* ── СРОК К РОЖДЕСТВУ У КНОПКИ BUY (аудит 25.11) ─────────────────────────────
-   Даты — только из плашки .sm-xbar (xmas_bar.py ← gen_christmas_page.DATES): сегмент с data-until
-   и «(framed)»/«(prints)». Нет плашки или дата прошла — строки нет. Формулировка «aim to», как в плашке. */
+/* ── СРОК К ПРАЗДНИКУ У КНОПКИ BUY ─────────────────────────────
+   Даты и название праздника — только из плашки .sm-xbar (xmas_bar.py): сегменты data-market + data-until.
+   Нет плашки или сезон кончился — строки нет. Формулировка «aim to», как в плашке. */
 function renderXmasBy() {
   const buy = document.getElementById('sm-buy');
   if (!buy) return;
-  const want = state.frameType === 'print' ? 'prints' : 'framed';   /* сегмент может быть «(framed & prints)» */
-  let hit = null;
-  document.querySelectorAll('.sm-xbar .xb-seg[data-until]').forEach(sg => { if (sg.textContent.indexOf(want) !== -1) hit = sg; });
-  let el = document.getElementById('sm-xmas-by');
-  const until = hit ? Date.parse(hit.getAttribute('data-until')) : NaN;
+  const bar = document.querySelector('.sm-xbar[data-season]');
   const now = Date.now();
-  const bar = document.querySelector('.sm-xbar[data-end]');
-  /* после последней даты и до Рождества (data-end плашки) — про цифровой файл, если он есть на странице */
-  const late = hit && !(until > now) && bar && now < Date.parse(bar.getAttribute('data-end'))
-    && document.getElementById('sm-digital');
-  if (!(until > now) && !late) { if (el) el.hidden = true; return; }
+  const live = !bar ? [] : [...bar.querySelectorAll('.xb-seg[data-until]')].filter(s => now < Date.parse(s.getAttribute('data-until')));
+  const late = bar && !live.length && now < Date.parse(bar.getAttribute('data-end')) && document.getElementById('sm-digital');
+  let el = document.getElementById('sm-xmas-by');
+  if (!live.length && !late) { if (el) el.hidden = true; return; }
   if (!el) {
     el = document.createElement('div');
     el.id = 'sm-xmas-by';
     el.className = 'sm-xmas-by';
     buy.parentNode.insertBefore(el, buy);
   }
-  if (late) {
-    el.textContent = digitalFirst() ? 'Printed posters ordered now will arrive after Christmas.'
-      : 'Too late for Christmas post? The digital file below is ready in about 10 minutes.';
-    el.hidden = false;
-    return;
-  }
-  const when = (hit.querySelector('strong') || {}).textContent || '';
-  const days = Math.ceil((until - now) / 86400000);
-  el.textContent = `For UK Christmas, aim to order by ${when}` + (days <= 1 ? ' \u2014 today is the last day' : ` \u2014 ${days} days left`);
+  const season = bar.getAttribute('data-season');
   el.hidden = false;
+  if (late) { el.textContent = `Printed posters ordered now may arrive after ${season}. The digital file is ready in about 10 minutes.`; return; }
+  const by = live.map(s => `${s.querySelector('strong').textContent} (${s.getAttribute('data-market')})`);
+  const past = bar.querySelectorAll('.xb-seg[data-market="US"][data-until]').length && !live.some(s => s.getAttribute('data-market') === 'US');
+  el.textContent = `Printed for ${season}: aim to order by ${by.join(' or ')}` + (past ? '. In the US, choose the digital file.' : '');
 }
 
 /* ── ДОВЕРИЕ У КНОПКИ (аудит 25.11, пакет 2) ──────────────────────────────
@@ -1487,7 +1462,8 @@ function attachStickyBuy() {
     const show = mq.matches && started && !buyVisible && !consentOn;
     if (show) {
       const p = document.getElementById('sm-price');
-      bar.querySelector('.ssb-price').textContent = p ? p.textContent : '';
+      const dig = document.querySelector('.sm-digital-first');
+      bar.querySelector('.ssb-price').textContent = dig ? 'From \u00a3' + DIGITAL_PRICE.toFixed(2) : p ? p.textContent : '';
     }
     bar.hidden = !show;
     document.body.classList.toggle('sm-has-sticky-buy', show);
@@ -1498,7 +1474,7 @@ function attachStickyBuy() {
   document.addEventListener('click', () => setTimeout(update, 50));   /* баннер cookies закрыли */
   if (mq.addEventListener) mq.addEventListener('change', update);
   bar.querySelector('.ssb-go').addEventListener('click', () => {
-    buy.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    (document.querySelector('.sm-digital-first') || buy).scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
   setInterval(update, 2000);   /* цена сменилась при выборе формата за пределами экрана */
 }

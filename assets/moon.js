@@ -908,24 +908,14 @@ function attachControls() {
    Создаётся на лету, как подсказка о превью: разметку 40+ страниц (их собирают генераторы) не трогаем.
    Те же гейты ночи и места, что у «Buy», тот же путь хранилища дизайна (attr.js navigateViaDesign). */
 /* до Рождества блок цифры стоит НАД печатной покупкой, как у звёздной карты (12.12.2026, владелец: «делай на луне тоже») */
-const DIGITAL_FIRST_UNTIL = '2026-12-25T00:00:00Z';
-const digitalFirst = () => DIGITAL_ON_SALE && Date.now() < Date.parse(DIGITAL_FIRST_UNTIL);
+/* сезон: блок цифры встаёт НАД печатной покупкой, когда печатный постер к празднику уже не успеть (даты — xmas_bar.py) */
+const DIGITAL_FIRST_FROM = '2027-01-29T00:00:00Z', DIGITAL_FIRST_UNTIL = '2027-02-15T00:00:00Z';
+const digitalFirst = () => DIGITAL_ON_SALE && !!document.querySelector('.sm-xbar[data-season]') && Date.now() >= Date.parse(DIGITAL_FIRST_FROM) && Date.now() < Date.parse(DIGITAL_FIRST_UNTIL);
 function digitalFormat() { return 'DIGITAL' + state.size; }
 function digitalCode() { return designCode().replace(/-[A-Z]+\d{4}-[A-Z]+$/, '-' + digitalFormat() + '-NONE'); }
 function renderDigital() {
   const s = document.querySelector('#sm-digital .d-size');
   if (s) s.textContent = (SIZE_CM[state.size] || '30x40').replace('x', '\u00d7') + '\u00a0cm';
-}
-/* ёлка из звёзд, как созвездие на наших картах, в углу блока цифры (12.12.2026, владелец выбрал вариант C:
-   «чтобы было понятно, что не успевает к Рождеству») */
-function digitalDeco() {
-  return '<svg class="d-deco" viewBox="0 0 110 118" aria-hidden="true">' +
-    '<g stroke="#c9a961" stroke-opacity=".55" stroke-width=".9" fill="none">' +
-    '<path d="M60 22 L44 48 L76 48 Z"/><path d="M60 40 L38 72 L82 72 Z"/><path d="M60 62 L32 98 L88 98 Z"/><path d="M60 98 L60 108"/></g>' +
-    '<g fill="#f4e6bd"><circle cx="44" cy="48" r="1.8"/><circle cx="76" cy="48" r="1.8"/><circle cx="38" cy="72" r="2"/>' +
-    '<circle cx="82" cy="72" r="2"/><circle cx="32" cy="98" r="2.2"/><circle cx="88" cy="98" r="2.2"/><circle cx="60" cy="40" r="1.4"/>' +
-    '<circle cx="60" cy="62" r="1.4"/><circle cx="60" cy="108" r="1.6"/></g>' +
-    '<path class="top" d="M60 10 l2.6 7 7.4 .3 -5.8 4.6 2 7.1 -6.2 -4.1 -6.2 4.1 2 -7.1 -5.8 -4.6 7.4 -.3z" fill="#e7c978"/></svg>';
 }
 function attachDigital() {
   const on = DIGITAL_ON_SALE || (typeof window !== 'undefined' && window.SKN_TEST_BUILD === true);
@@ -937,12 +927,11 @@ function attachDigital() {
   if (first) {
     box.className = 'sm-digital-first';
     box.innerHTML =
-      digitalDeco() +
-      '<div class="d-eyebrow">Too late for Christmas post? Get it by email</div>' +
+      '<div class="d-eyebrow">Too late for Valentine\u2019s post? Get it by email</div>' +
       '<div class="d-head"><span class="d-price">\u00a3' + DIGITAL_PRICE.toFixed(2) + '</span>' +
       '<span class="d-what">Digital file \u00b7 PNG 300&nbsp;dpi + PDF \u00b7 <span class="d-size"></span></span></div>' +
       '<button type="button" class="sm-cta sm-digital-buy">Get the digital file</button>' +
-      '<p class="d-note">Ready in about 10 minutes: download it right after payment, and we email it too. Print it at home or at any photo shop, or forward it as the gift. ' +
+      '<p class="d-note">Ready in about 10 minutes, by download and by email. Print it at home or at any photo shop, or forward it as the gift. ' +
       'Want something changed? Reply to the email and we send a corrected file free. By paying you ask us to make the file now and agree that the 14-day right to cancel ends once it is sent.</p>';
     anchor.insertAdjacentElement('beforebegin', box);
     anchor.classList.add('sm-buyrow-second');
@@ -958,14 +947,8 @@ function attachDigital() {
       st.textContent =
         '.sm-digital-first{position:relative;overflow:hidden;margin:0 0 1.6rem;padding:1.2rem 1.2rem 1.1rem;border:1px solid var(--gold,#c9a961);border-radius:3px;' +
         'background:rgba(201,169,97,.07);font-family:var(--sans)}' +
-        '.sm-digital-first .d-deco{position:absolute;top:0;right:4px;width:110px;height:118px;pointer-events:none}' +
-        '.sm-digital-first .d-deco .top{transform-origin:60px 19px;animation:skn-twinkle 3.2s ease-in-out infinite}' +
-        '@keyframes skn-twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(.88)}}' +
-        '@media (prefers-reduced-motion:reduce){.sm-digital-first .d-deco .top{animation:none}}' +
         '.sm-digital-first .d-head,.sm-digital-first .d-eyebrow{position:relative}' +
-        '.sm-digital-first .d-eyebrow{padding-right:6.5rem}' +
         '.sm-digital-first .d-what{flex-basis:100%}' +
-        '@media (max-width:480px){.sm-digital-first .d-deco{width:88px;height:95px}.sm-digital-first .d-eyebrow{padding-right:5.2rem}}' +
         '.sm-digital-first .d-eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#c9a961);margin-bottom:.5rem}' +
         '.sm-digital-first .d-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.9rem}' +
         '.sm-digital-first .d-price{font-family:var(--serif);font-size:2.3rem;color:var(--moon,#f4f1ea);line-height:1}' +
@@ -991,7 +974,7 @@ function attachDigital() {
   anchor.insertAdjacentElement('afterend', box);
   }
   renderDigital();
-  /* плашка «Too late for Christmas post?» ведёт сюда: на странице с конфигуратором — к этой кнопке, без перехода */
+  /* плашка «Too late for … post?» ведёт сюда: на странице с конфигуратором — к этой кнопке, без перехода */
   document.querySelectorAll('.sm-xbar a[data-digital]').forEach(a => a.setAttribute('href', '#sm-digital'));
   if (location.hash === '#sm-digital' && !window.sknLandDate) setTimeout(() => box.scrollIntoView({ block: 'center' }), 300);
   const btn = box.querySelector('.sm-digital-buy');

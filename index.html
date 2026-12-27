@@ -275,6 +275,16 @@
 .sm-season-card .section-kicker { order:0; text-align:left; margin:0; }
 .sm-season-card img.val { object-position:82% 50%; }
 /* SKN_SEASON:END */
+/* SKN_XMAS_BAR:START */
+.sm-xbar { background:rgba(201,169,97,.08); border-bottom:1px solid rgba(201,169,97,.22); text-align:center; position:relative; z-index:31; }
+[hidden].sm-xbar, .sm-xbar [hidden] { display:none; }
+.sm-xbar a { display:block; padding:.5rem 1rem; font-family:var(--sans); font-size:.82rem; line-height:1.45; letter-spacing:.01em; color:var(--moon-sub); text-decoration:none; }
+.sm-xbar strong { color:var(--gold); font-weight:500; white-space:nowrap; }
+.sm-xbar .xb-more { color:var(--gold); margin-left:.35rem; white-space:nowrap; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(201,169,97,.45); }
+.sm-xbar a:hover .xb-more, .sm-xbar a:focus-visible .xb-more { text-decoration-color:var(--gold); }
+.sm-xbar a:focus-visible { outline:2px solid var(--gold); outline-offset:-3px; }
+@media (max-width:640px){ .sm-xbar a { font-size:.76rem; padding:.45rem .9rem; } }
+/* SKN_XMAS_BAR:END */
 </style>
 <!-- SKN_GTAG_HEAD:START — генерится gen_gtag.py, РУКАМИ НЕ ПРАВИТЬ.
      Consent Mode v2: до согласия куки не пишутся (UK PECR reg.6). -->
@@ -336,6 +346,23 @@
 <!-- faq-jsonld:end -->
 </head>
 <body class="sm-night">
+<!-- SKN_XMAS_BAR:START -->
+<div class="sm-xbar" data-season="Valentine's Day" data-end="2027-02-15T00:00:00Z">
+  <a class="xb-dates" href="occasion-valentines.html#valentines-dates">Valentine's Day: aim to order by <span class="xb-seg" data-market="UK" data-until="2027-01-29T00:00:00Z"><strong>Thu 28 Jan</strong> (UK)</span><span class="xb-sep"> · </span><span class="xb-seg" data-market="US" data-until="2027-01-23T05:00:00Z"><strong>Fri 22 Jan</strong> (US)</span> <span class="xb-more">Dates&nbsp;→</span></a>
+  <a class="xb-digital" data-digital href="index.html#sm-digital" hidden>Too late for Valentine's Day post? <strong>Get the digital file — £4.99</strong>, ready in about 10 minutes <span class="xb-more">How&nbsp;it&nbsp;works&nbsp;→</span></a>
+</div>
+<script>
+/* плашка гаснет сама: прошедшая дата прячется; после последней — предложение цифрового файла до data-end, потом вся плашка */
+(function(){
+  var b=document.querySelector('.sm-xbar'); if(!b) return; var now=Date.now(), left=0, segs=b.querySelectorAll('.xb-seg');
+  [].forEach.call(segs,function(s){ if(now>=Date.parse(s.getAttribute('data-until'))) s.hidden=true; else left++; });
+  if(!left){ var d=b.querySelector('.xb-digital');
+    if(d && now<Date.parse(b.getAttribute('data-end'))){ b.querySelector('.xb-dates').hidden=true; d.hidden=false; } else b.hidden=true;
+    return; }
+  if(left<segs.length) [].forEach.call(b.querySelectorAll('.xb-sep'),function(s){ s.hidden=true; });
+})();
+</script>
+<!-- SKN_XMAS_BAR:END -->
 <header>
   <div class="container header-inner">
     <a href="./" class="logo sm-wordmark" aria-label="Sky, That Night — home">
@@ -343,7 +370,7 @@
     </a>
     <button class="mobile-menu-btn" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false" onclick="var n=document.getElementById('main-nav');var o=n.classList.toggle('open');this.classList.toggle('active',o);this.setAttribute('aria-expanded',o)">&#9776;</button>
     <nav class="nav" id="main-nav">
-      <a href="occasion-met.html">Valentine's gifts</a>
+      <a href="occasion-valentines.html">Valentine's gifts</a>
       <a href="occasion-anniversary.html">Anniversaries</a>
       <a href="#design">Design yours</a>
       <a href="#craft">How it works</a>
@@ -382,7 +409,7 @@
 <!-- SKN_SEASON_PROMO:START -->
 <section class="sm-season" aria-label="Valentine's and anniversary gifts">
   <div class="container sm-season-grid">
-    <a class="sm-season-card" href="occasion-met.html">
+    <a class="sm-season-card" href="occasion-valentines.html">
       <img src="assets/starmap/props-valentines.jpg" alt="Star map in a gold frame beside red roses, titled The night we fell in love" class="val" width="1024" height="1024">
       <div class="txt">
         <div class="section-kicker sm-kicker">Valentine's Day</div>
@@ -392,7 +419,7 @@
       </div>
     </a>
     <a class="sm-season-card" href="occasion-anniversary.html">
-      <img src="assets/starmap/occ-anniversary.jpg" alt="Star map behind an anniversary dinner table" width="900" height="1117">
+      <img src="assets/starmap/props-anniversary-2.jpg" alt="Star map in a silver frame above two champagne glasses" width="1024" height="1024">
       <div class="txt">
         <div class="section-kicker sm-kicker">Anniversaries</div>
         <h2>The sky of your wedding night.</h2>
@@ -568,15 +595,15 @@
     <div class="section-kicker sm-kicker">For the nights worth keeping</div>
     <h2>Occasions.</h2>
     <div class="sm-occgrid sm-occ-mosaic">
-      <a href="occasion-met.html"><figure><img src="assets/starmap/occ-met.jpg" alt="Framed star map above a bed — the night we met" loading="lazy"><figcaption>The night you met<span class="occ-sub">London · August 2019</span></figcaption></figure></a>
-      <a href="occasion-anniversary.html"><figure><img src="assets/starmap/occ-anniversary.jpg" alt="Framed star map behind an anniversary dinner table" loading="lazy"><figcaption>An anniversary<span class="occ-sub">Santorini · ten years on</span></figcaption></figure></a>
-      <a href="occasion-proposal.html"><figure><img src="assets/starmap/occ-proposal.jpg" alt="Framed star map on a candlelit mantelpiece — she said yes" loading="lazy"><figcaption>She said yes<span class="occ-sub">Paris · September 2023</span></figcaption></figure></a>
-      <a href="occasion-wedding.html"><figure><img src="assets/starmap/occ-wedding.jpg" alt="Framed star map above a console with wedding flowers" loading="lazy"><figcaption>A wedding sky<span class="occ-sub">Rome · June 2024</span></figcaption></figure></a>
-      <a href="occasion-born.html"><figure><img src="assets/starmap/occ-born.jpg" alt="Framed star map above a crib in a nursery" loading="lazy"><figcaption>The night they were born<span class="occ-sub">Edinburgh · March 2025</span></figcaption></figure></a>
-      <a href="occasion-birthday.html"><figure><img src="assets/starmap/occ-birthday.jpg" alt="Framed star map above a sideboard by candlelight — a milestone birthday" loading="lazy"><figcaption>A milestone birthday<span class="occ-sub">Manchester · May 1974</span></figcaption></figure></a>
-      <a href="occasion-new-home.html"><figure><img src="assets/starmap/occ-new-home.jpg" alt="Framed star map on a hallway console in a new home" loading="lazy"><figcaption>A new home<span class="occ-sub">Bristol · November 2025</span></figcaption></figure></a>
-      <a href="occasion-retirement.html"><figure><img src="assets/starmap/occ-retirement.jpg" alt="Framed star map in a study above a leather reading chair" loading="lazy"><figcaption>A retirement<span class="occ-sub">Edinburgh · March 2026</span></figcaption></figure></a>
-      <a href="occasion-memorial.html"><figure><img src="assets/starmap/occ-memorial.jpg" alt="Framed star map on a quiet console beside a lit candle — in memory" loading="lazy"><figcaption>In memory<span class="occ-sub">London · September 1948</span></figcaption></figure></a>
+      <a href="occasion-met.html"><figure><img src="assets/starmap/props-met.jpg" alt="Star map in a black frame above two coffee cups, titled The night we met" loading="lazy"><figcaption>The night you met<span class="occ-sub">Manchester · October 2018</span></figcaption></figure></a>
+      <a href="occasion-anniversary.html"><figure><img src="assets/starmap/props-anniversary-10y.jpg" alt="Star map in a silver frame above two wine glasses, titled Ten years under one sky" loading="lazy"><figcaption>An anniversary<span class="occ-sub">Windermere · ten years on</span></figcaption></figure></a>
+      <a href="occasion-proposal.html"><figure><img src="assets/starmap/props-proposal-2.jpg" alt="Star map in a silver frame beside an engagement ring and roses" loading="lazy"><figcaption>She said yes<span class="occ-sub">London · New Year’s Eve 2025</span></figcaption></figure></a>
+      <a href="occasion-wedding.html"><figure><img src="assets/starmap/props-wedding.jpg" alt="Star map in a gold frame with wedding rings and petals" loading="lazy"><figcaption>A wedding sky<span class="occ-sub">London · June 2021</span></figcaption></figure></a>
+      <a href="occasion-born.html"><figure><img src="assets/starmap/props-born-2.jpg" alt="Porcelain star map in a silver frame above a teddy bear and baby booties" loading="lazy"><figcaption>The night they were born<span class="occ-sub">Edinburgh · March 2025</span></figcaption></figure></a>
+      <a href="occasion-birthday.html"><figure><img src="assets/starmap/props-birthday-2.jpg" alt="Star map in a silver frame behind a birthday cake and a gift" loading="lazy"><figcaption>A milestone birthday<span class="occ-sub">Bristol · June 1990</span></figcaption></figure></a>
+      <a href="occasion-new-home.html"><figure><img src="assets/starmap/props-new-home-2.jpg" alt="Porcelain star map in a gold frame beside house keys and an olive tree" loading="lazy"><figcaption>A new home<span class="occ-sub">Manchester · September 2024</span></figcaption></figure></a>
+      <a href="occasion-retirement.html"><figure><img src="assets/starmap/props-retirement-2.jpg" alt="Black and gold star map in a gold frame above a camera and books" loading="lazy"><figcaption>A retirement<span class="occ-sub">York · June 2025</span></figcaption></figure></a>
+      <a href="occasion-memorial.html"><figure><img src="assets/starmap/props-memorial.jpg" alt="Black and gold star map in a gold frame beside white lilies" loading="lazy"><figcaption>In memory<span class="occ-sub">London · May 2020</span></figcaption></figure></a>
     </div>
     <p class="sm-occ-more">…and every night worth keeping — in loving memory, the move, the leap, the win.</p>
   </div>
@@ -677,7 +704,7 @@
       <p>You need the date and the place. The time affects the map: if you don't know the exact time, choose an approximate one and the map will be drawn for the time you choose. Any town or village worldwide works.</p>
     </details>
   </div>
-  <p class="faq-more" style="margin-top:1.6rem;font-family:var(--sans);font-size:.9rem;line-height:1.7">More answers: <a href="personalised-star-map-gift-uk.html">Personalised star map gift UK</a> · <a href="star-map-gift-ideas.html">Star map gift ideas</a> · <a href="star-map-accuracy.html">How accurate is a star map?</a> · <a href="star-map-date-and-time.html">Which date and time?</a> · <a href="what-you-need-to-order-a-star-map.html">What you need to order</a> · <a href="star-map-or-star-naming.html">Star map or naming a star?</a> · <a href="star-map-christmas-gift.html">Ordering for Christmas</a></p>
+  <p class="faq-more" style="margin-top:1.6rem;font-family:var(--sans);font-size:.9rem;line-height:1.7">More answers: <a href="personalised-star-map-gift-uk.html">Personalised star map gift UK</a> · <a href="star-map-gift-ideas.html">Star map gift ideas</a> · <a href="star-map-accuracy.html">How accurate is a star map?</a> · <a href="star-map-date-and-time.html">Which date and time?</a> · <a href="what-you-need-to-order-a-star-map.html">What you need to order</a> · <a href="star-map-or-star-naming.html">Star map or naming a star?</a> · <a href="occasion-valentines.html#valentines-dates">Ordering for Valentine's Day</a></p>
 </section>
 
 </main>
@@ -728,7 +755,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <script src="assets/attr.js?v=10" defer></script>
 <script src="assets/steps.js?v=3" defer></script>
-<script src="assets/starmap.js?v=59" defer></script>
+<script src="assets/starmap.js?v=60" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "37e86f27b7714771b7bce229313bee6b"}'></script>
 <!-- SKN_GTAG_BAR:START — генерится gen_gtag.py, РУКАМИ НЕ ПРАВИТЬ. -->
 <div class="skn-consent" id="skn-consent" role="region" aria-label="Cookie choice">

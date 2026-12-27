@@ -303,6 +303,42 @@
 .occ-faq[open] summary { color:var(--gold); }
 .occ-faq[open] summary::before { content:"− "; }
 .occ-faq p { font-family:var(--sans); font-weight:300; font-size:.98rem; line-height:1.7; color:var(--moon-sub); margin:0 0 1rem; max-width:40rem; }
+
+/* ── мобильный эксперимент 26.09.2026: постер первым, стиль свёрнут, отзыв у кнопки ── */
+@media (max-width:860px){
+  .occ-hero .container > div:first-child { order:2; }
+  .occ-hero .container > div:last-child { order:1; }
+  .occ-hero { padding-top:1.1rem; }
+  .occ-hero .container { gap:1.2rem; }
+  .occ-hero .container > div:last-child img { max-width:300px; margin:0 auto; }
+  .occ-hero .occ-back { display:none; }
+  .occ-hero .occ-story { margin-bottom:1.2rem; }
+}
+.sm-more { margin:0 0 1.15rem; border:1px solid rgba(201,169,97,.22); border-radius:3px; padding:.15rem .85rem .2rem; }
+.sm-more summary { cursor:pointer; font-family:var(--sans); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--moon-faint); padding:.65rem 0; list-style:none; }
+.sm-more summary::-webkit-details-marker { display:none; }
+.sm-more summary::after { content:"+"; float:right; color:var(--gold); font-size:1rem; line-height:1; }
+.sm-more[open] summary::after { content:"−"; }
+.sm-more[open] summary { color:var(--moon-sub); }
+.sm-more > .sm-field:first-of-type { margin-top:.5rem; }
+.sm-buy-proof { margin-top:1rem; padding-top:.9rem; border-top:1px solid rgba(201,169,97,.16); font-family:var(--sans); }
+.sm-buy-review { font-size:.86rem; line-height:1.5; color:var(--moon-sub); margin:0 0 .45rem; }
+.sm-buy-review .stars { color:var(--gold); letter-spacing:.08em; margin-right:.35rem; }
+.sm-buy-review span { color:var(--moon-faint); }
+.sm-buy-when { font-size:.8rem; color:var(--moon-faint); margin:0; }
+.occ-about p { font-family:var(--sans); font-weight:300; font-size:.98rem; line-height:1.7; color:var(--moon-sub); max-width:44rem; margin:1.1rem 0 0; }
+.occ-about a { color:var(--gold); text-underline-offset:3px; }
+.occ-about h3 { font-family:var(--serif); font-weight:500; font-size:1.2rem; color:var(--moon); margin:1.8rem 0 .4rem; }
+.occ-about .occ-dates { display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem; margin-top:1.4rem; max-width:52rem; }
+.occ-about .occ-date { display:block; border:1px solid rgba(201,169,97,.25); border-radius:4px; padding:.9rem 1.1rem; }
+.occ-about .occ-date span { display:block; font-family:var(--sans); font-size:.8rem; color:var(--moon-sub); }
+.occ-about .occ-date strong { display:block; font-family:var(--serif); font-weight:500; font-size:1.25rem; color:var(--gold); margin-top:.2rem; }
+.occ-lines { list-style:none; display:flex; flex-wrap:wrap; gap:.6rem; padding:0; margin:1rem 0 0; }
+.occ-lines li { font-family:var(--serif); font-style:italic; font-size:1.05rem; color:var(--moon); border:1px solid rgba(201,169,97,.25); border-radius:3px; padding:.45rem .8rem; }
+.occ-years { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem; }
+.occ-years p { margin-top:0; }
+@media (max-width:860px){ .occ-years { grid-template-columns:1fr 1fr; } }
+@media (max-width:640px){ .occ-about .occ-dates, .occ-years { grid-template-columns:1fr; } .occ-years { gap:0; } }
 /* SKN_XMAS_BAR:START */
 .sm-xbar { background:rgba(201,169,97,.08); border-bottom:1px solid rgba(201,169,97,.22); text-align:center; position:relative; z-index:31; }
 [hidden].sm-xbar, .sm-xbar [hidden] { display:none; }
@@ -314,7 +350,7 @@
 @media (max-width:640px){ .sm-xbar a { font-size:.76rem; padding:.45rem .9rem; } }
 /* SKN_XMAS_BAR:END */
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a star map a good gift?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — it is one of the most personal gifts you can give: the exact night sky over the moment that matters, mapped down to the minute and framed to keep. It marks the date in a way a generic gift cannot."}}, {"@type": "Question", "name": "How accurate is the star map?", "acceptedAnswer": {"@type": "Answer", "text": "Every map is generated from real astronomical data for the exact date, time and place you choose — the true positions of the stars and the Milky Way that night, with the Moon's phase — not a decorative pattern."}}, {"@type": "Question", "name": "What date and time should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Use the moment that matters — most people pick the evening of the event. The time affects the map: if you don't know the exact time, choose an approximate one and the map will be drawn for the time you choose."}}, {"@type": "Question", "name": "How long does delivery take?", "acceptedAnswer": {"@type": "Answer", "text": "Free UK and US delivery, dispatched in 3 to 6 working days. A tracking number is emailed the moment your parcel leaves us."}}, {"@type": "Question", "name": "Can I return it?", "acceptedAnswer": {"@type": "Answer", "text": "Because each map is made to order to your exact date, place and wording, it's exempt from the usual change-of-mind return — so please check every detail before you order. You're still fully protected if anything's wrong: if it arrives faulty, damaged or not as described, email us within 30 days for a full refund or free replacement, return postage on us."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Star Map for the Night You Met", "description": "A star map of the exact sky the night you met — real astronomy, museum-grade print, from £34.99 with free UK and US delivery.", "image": "https://www.skythatnight.com/assets/starmap/props-met.jpg", "brand": {"@type": "Brand", "name": "Sky, That Night"}, "offers": {"@type": "AggregateOffer", "offerCount": "6", "lowPrice": "34.99", "highPrice": "89.99", "priceCurrency": "GBP", "validFrom": "2026-08-01", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "url": "https://www.skythatnight.com/occasion-met.html", "shippingDetails": [{"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "GBP"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "GB"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 6, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"}}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "GBP"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 6, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 6, "unitCode": "DAY"}}}], "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "GB", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "merchantReturnLink": "https://www.skythatnight.com/delivery.html"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a star map a good gift?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — it is one of the most personal gifts you can give: the exact night sky over the moment that matters, mapped down to the minute and framed to keep. It marks the date in a way a generic gift cannot."}}, {"@type": "Question", "name": "How accurate is the star map?", "acceptedAnswer": {"@type": "Answer", "text": "Every map is generated from real astronomical data for the exact date, time and place you choose — the true positions of the stars and the Milky Way that night, with the Moon's phase — not a decorative pattern."}}, {"@type": "Question", "name": "What date and time should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Use the moment that matters — most people pick the evening of the event. The time affects the map: if you don't know the exact time, choose an approximate one and the map will be drawn for the time you choose."}}, {"@type": "Question", "name": "How long does delivery take?", "acceptedAnswer": {"@type": "Answer", "text": "We email a preview within 24 hours, then dispatch in 3 to 6 working days. After that, delivery typically takes 1 to 3 working days in the UK and 3 to 6 in the US. It is free, and we email a tracking number when your parcel leaves."}}, {"@type": "Question", "name": "Can I return it?", "acceptedAnswer": {"@type": "Answer", "text": "Because each map is made to order to your exact date, place and wording, it's exempt from the usual change-of-mind return — so please check every detail before you order. You're still fully protected if anything's wrong: if it arrives faulty, damaged or not as described, email us within 30 days for a full refund or free replacement, return postage on us."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Star Map for the Night You Met", "description": "A star map of the exact sky the night you met — real astronomy, museum-grade print, from £34.99 with free UK and US delivery.", "image": "https://www.skythatnight.com/assets/starmap/props-met.jpg", "brand": {"@type": "Brand", "name": "Sky, That Night"}, "offers": {"@type": "AggregateOffer", "offerCount": "6", "lowPrice": "34.99", "highPrice": "89.99", "priceCurrency": "GBP", "validFrom": "2026-08-01", "priceValidUntil": "2027-12-31", "availability": "https://schema.org/InStock", "url": "https://www.skythatnight.com/occasion-met.html", "shippingDetails": [{"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "GBP"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "GB"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 6, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"}}}, {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "GBP"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 6, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 3, "maxValue": 6, "unitCode": "DAY"}}}], "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "GB", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "merchantReturnLink": "https://www.skythatnight.com/delivery.html"}}}</script>
 <!-- SKN_GTAG_HEAD:START — генерится gen_gtag.py, РУКАМИ НЕ ПРАВИТЬ.
      Consent Mode v2: до согласия куки не пишутся (UK PECR reg.6). -->
 <script>
@@ -372,9 +408,9 @@
 </head>
 <body class="sm-night">
 <!-- SKN_XMAS_BAR:START -->
-<div class="sm-xbar" data-end="2026-12-25T00:00:00Z">
-  <a class="xb-dates" href="occasion-christmas.html#christmas-dates">Christmas: aim to order by <span class="xb-seg" data-until="2026-12-14T00:00:00Z"><strong>Sun 13 Dec</strong> (framed &amp; prints)</span> for UK delivery <span class="xb-more">Dates&nbsp;&amp;&nbsp;details&nbsp;→</span></a>
-  <a class="xb-digital" data-digital href="index.html#sm-digital" hidden>Too late for Christmas post? <strong>Get the digital file — £4.99</strong>, ready in about 10 minutes <span class="xb-more">How&nbsp;it&nbsp;works&nbsp;→</span></a>
+<div class="sm-xbar" data-season="Valentine's Day" data-end="2027-02-15T00:00:00Z">
+  <a class="xb-dates" href="occasion-valentines.html#valentines-dates">Valentine's Day: aim to order by <span class="xb-seg" data-market="UK" data-until="2027-01-29T00:00:00Z"><strong>Thu 28 Jan</strong> (UK)</span><span class="xb-sep"> · </span><span class="xb-seg" data-market="US" data-until="2027-01-23T05:00:00Z"><strong>Fri 22 Jan</strong> (US)</span> <span class="xb-more">Dates&nbsp;→</span></a>
+  <a class="xb-digital" data-digital href="index.html#sm-digital" hidden>Too late for Valentine's Day post? <strong>Get the digital file — £4.99</strong>, ready in about 10 minutes <span class="xb-more">How&nbsp;it&nbsp;works&nbsp;→</span></a>
 </div>
 <script>
 /* плашка гаснет сама: прошедшая дата прячется; после последней — предложение цифрового файла до data-end, потом вся плашка */
@@ -395,7 +431,7 @@
     </a>
     <button class="mobile-menu-btn" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false" onclick="var n=document.getElementById('main-nav');var o=n.classList.toggle('open');this.classList.toggle('active',o);this.setAttribute('aria-expanded',o)">&#9776;</button>
     <nav class="nav" id="main-nav">
-      <a href="occasion-met.html">Valentine's gifts</a>
+      <a href="occasion-valentines.html">Valentine's gifts</a>
       <a href="occasion-anniversary.html">Anniversaries</a>
       <a href="./#design">Design yours</a>
       <a href="./#craft">How it works</a>
@@ -415,9 +451,9 @@
       <div class="occ-kicker">The night you met</div>
       <h1 class="occ-h1">The night we met</h1>
       <p class="occ-story">Wherever your story began — a bar, a bus stop, a message at midnight — this is the exact sky that stood over it.</p>
-      <div class="occ-capsule"><p>A star map of the night you met captures the exact sky over the moment your story started — a bar, a bus stop, a message at midnight — in real stars, kept to the minute. As personal as the memory itself. Sky, That Night recreates it from real astronomy down to the minute, prints it museum-grade and frames it by hand. From £34.99, with free UK and US delivery, dispatched in 3 to 6 working days.</p></div>
+      
       <a class="sm-cta" href="#design">Design this sky — from £34.99</a>
-      <span class="sm-cta-sub">Free UK and US delivery included · dispatched in 3–6 working days</span>
+      <span class="sm-cta-sub">Print £34.99 · framed £69.99 · Free UK and US delivery · dispatched in 3–6 working days</span>
     </div>
     <div>
       <img src="assets/starmap/props-met.jpg" alt="The night we met — framed star map in a room">
@@ -461,6 +497,17 @@
         <input type="text" id="sm-dedication" maxlength="40" placeholder="e.g. Eliana Grace · The night we met">
       </div>
       <div class="sm-field">
+        <label>Format</label>
+        <button class="sm-format active" data-frametype="print">Print only <span class="f-price"></span></button>
+        <button class="sm-format" data-frametype="classic">Classic frame <span class="f-price"></span></button>
+      </div>
+      <div class="sm-field" id="sm-frame-colors">
+        <label>Frame</label>
+        <span id="sm-frame-color-row"></span>
+      </div>
+      <details class="sm-more">
+        <summary>Theme and size</summary>
+      <div class="sm-field">
         <label>Theme</label>
         <div class="sm-swatches">
           <button class="sm-theme active" data-theme="midnight" title="Midnight" aria-label="Midnight theme"><span></span></button>
@@ -476,15 +523,7 @@
         <button class="sm-frame-color sm-size" data-size="4050">40×50&nbsp;cm</button>
         <button class="sm-frame-color sm-size" data-size="5070">50×70&nbsp;cm</button>
       </div>
-      <div class="sm-field">
-        <label>Format</label>
-        <button class="sm-format active" data-frametype="print">Print only <span class="f-price"></span></button>
-        <button class="sm-format" data-frametype="classic">Classic frame <span class="f-price"></span></button>
-      </div>
-      <div class="sm-field" id="sm-frame-colors">
-        <label>Frame</label>
-        <span id="sm-frame-color-row"></span>
-      </div>
+      </details>
       <div class="sm-buyrow">
         <div id="sm-price">£34.99</div>
         <div id="sm-price-note"></div>
@@ -495,21 +534,39 @@
           <!--email_off--><a href="mailto:admin@shopcienty.com" style="color:var(--gold)">admin@shopcienty.com</a><!--/email_off-->
           and we'll send a secure payment link the same day.
         </div>
+        <div class="sm-buy-proof">
+          <p class="sm-buy-review"><span class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</span>“It is exactly how it looks online and I’m very happy with it.” <span>— Emily, verified purchase</span></p>
+          <p class="sm-buy-when">Preview by email before we print · dispatched in 3–6 working days · free UK &amp; US delivery, tracked</p>
+        </div>
         <div class="sm-code-line">Design code: <code id="sm-code"></code></div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- OCC_ABOUT:START -->
+<section class="sm-section occ-about" id="about">
+  <div class="container">
+    <div class="section-kicker sm-kicker">The night you met</div>
+    <h2>What to write beneath it.</h2>
+    <ul class="occ-lines">
+      <li>The night we met</li><li>Where it all began</li><li>Our first date</li><li>The night I knew</li><li>Under these stars, us</li><li>Your two names</li>
+    </ul>
+    <p>A star map of the night you met captures the exact sky over the moment your story started — a bar, a bus stop, a message at midnight — in real stars, kept to the minute. As personal as the memory itself. Sky, That Night recreates it from real astronomy down to the minute, prints it museum-grade and frames it by hand. From £34.99, with free UK and US delivery, dispatched in 3 to 6 working days.</p>
+    <p>Don't remember the exact time? Choose an approximate one and the map is drawn for it. Giving it in February? See <a href="occasion-valentines.html">Valentine's gifts and order dates</a>.</p>
+  </div>
+</section>
+<!-- OCC_ABOUT:END -->
+
 <section class="sm-section">
   <div class="container">
-    <div class="section-kicker sm-kicker">Seen in the room</div>
-    <h2>The night we met, at home.</h2>
+    <div class="section-kicker sm-kicker">From the night to the print</div>
+    <h2>Watch the sky become a map.</h2>
     <div class="occ-room occ-film">
       <video muted loop playsinline preload="none" data-film
              poster="assets/starmap/occ-met-film.jpg"
-             aria-label="The night we met: the night itself, the real sky above it, and the finished star map at home">
-        <source src="assets/starmap/occ-met-film.mp4" type="video/mp4">
+             aria-label="The night we met: the night itself, the real sky above it, and the finished star map">
+        <source src="assets/starmap/occ-met-film-v2.mp4" type="video/mp4">
         <img src="assets/starmap/props-met.jpg" alt="The night we met framed star map, styled in a room">
       </video>
     </div>
@@ -541,7 +598,7 @@
       <details class="occ-faq"><summary>Is a star map a good gift?</summary><p>Yes — it is one of the most personal gifts you can give: the exact night sky over the moment that matters, mapped down to the minute and framed to keep. It marks the date in a way a generic gift cannot.</p></details>
       <details class="occ-faq"><summary>How accurate is the star map?</summary><p>Every map is generated from real astronomical data for the exact date, time and place you choose — the true positions of the stars and the Milky Way that night, with the Moon's phase — not a decorative pattern.</p></details>
       <details class="occ-faq"><summary>What date and time should I choose?</summary><p>Use the moment that matters — most people pick the evening of the event. The time affects the map: if you don't know the exact time, choose an approximate one and the map will be drawn for the time you choose.</p></details>
-      <details class="occ-faq"><summary>How long does delivery take?</summary><p>Free UK and US delivery, dispatched in 3 to 6 working days. A tracking number is emailed the moment your parcel leaves us.</p></details>
+      <details class="occ-faq"><summary>How long does delivery take?</summary><p>We email a preview within 24 hours, then dispatch in 3 to 6 working days. After that, delivery typically takes 1 to 3 working days in the UK and 3 to 6 in the US. It is free, and we email a tracking number when your parcel leaves.</p></details>
       <details class="occ-faq"><summary>Can I return it?</summary><p>Because each map is made to order to your exact date, place and wording, it's exempt from the usual change-of-mind return — so please check every detail before you order. You're still fully protected if anything's wrong: if it arrives faulty, damaged or not as described, email us within 30 days for a full refund or free replacement, return postage on us.</p></details>
     </div>
   </div>
@@ -586,13 +643,13 @@
     <div class="section-kicker sm-kicker">For the nights worth keeping</div>
     <h2>More occasions.</h2>
     <div class="occ-more-grid">
-      <a href="occasion-proposal.html"><figure><img src="assets/starmap/props-proposal.jpg" alt="The proposal star map mockup" loading="lazy"><figcaption>The proposal</figcaption></figure></a>
+      <a href="occasion-proposal.html"><figure><img src="assets/starmap/props-proposal-2.jpg" alt="The proposal star map mockup" loading="lazy"><figcaption>The proposal</figcaption></figure></a>
       <a href="occasion-wedding.html"><figure><img src="assets/starmap/props-wedding.jpg" alt="A wedding sky star map mockup" loading="lazy"><figcaption>A wedding sky</figcaption></figure></a>
-      <a href="occasion-born.html"><figure><img src="assets/starmap/props-born.jpg" alt="The night they were born star map mockup" loading="lazy"><figcaption>The night they were born</figcaption></figure></a>
-      <a href="occasion-anniversary.html"><figure><img src="assets/starmap/props-wedding-couple.jpg" alt="An anniversary star map in a silver Classic frame" loading="lazy"><figcaption>An anniversary</figcaption></figure></a>
-      <a href="occasion-birthday.html"><figure><img src="assets/starmap/props-birthday.jpg" alt="A milestone birthday star map mockup" loading="lazy"><figcaption>A milestone birthday</figcaption></figure></a>
-      <a href="occasion-new-home.html"><figure><img src="assets/starmap/props-new-home.jpg" alt="A new home star map mockup" loading="lazy"><figcaption>A new home</figcaption></figure></a>
-      <a href="occasion-retirement.html"><figure><img src="assets/starmap/props-retirement.jpg" alt="A retirement star map mockup" loading="lazy"><figcaption>A retirement</figcaption></figure></a>
+      <a href="occasion-born.html"><figure><img src="assets/starmap/props-born-2.jpg" alt="The night they were born star map mockup" loading="lazy"><figcaption>The night they were born</figcaption></figure></a>
+      <a href="occasion-anniversary.html"><figure><img src="assets/starmap/props-anniversary-10y.jpg" alt="An anniversary star map in a silver Classic frame" loading="lazy"><figcaption>An anniversary</figcaption></figure></a>
+      <a href="occasion-birthday.html"><figure><img src="assets/starmap/props-birthday-2.jpg" alt="A milestone birthday star map mockup" loading="lazy"><figcaption>A milestone birthday</figcaption></figure></a>
+      <a href="occasion-new-home.html"><figure><img src="assets/starmap/props-new-home-2.jpg" alt="A new home star map mockup" loading="lazy"><figcaption>A new home</figcaption></figure></a>
+      <a href="occasion-retirement.html"><figure><img src="assets/starmap/props-retirement-2.jpg" alt="A retirement star map mockup" loading="lazy"><figcaption>A retirement</figcaption></figure></a>
       <a href="occasion-memorial.html"><figure><img src="assets/starmap/props-memorial.jpg" alt="In memory star map mockup" loading="lazy"><figcaption>In memory</figcaption></figure></a>
     </div>
   </div>
@@ -647,8 +704,9 @@
 })();
 </script>
 
+<script>(function(){var d=document.querySelector('.sm-more');if(d&&window.matchMedia('(min-width:981px)').matches){d.open=true;}})();</script>
 <script src="assets/attr.js?v=10" defer></script>
-<script src="assets/starmap.js?v=58" defer></script>
+<script src="assets/starmap.js?v=60" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "37e86f27b7714771b7bce229313bee6b"}'></script>
 <!-- SKN_GTAG_BAR:START — генерится gen_gtag.py, РУКАМИ НЕ ПРАВИТЬ. -->
 <div class="skn-consent" id="skn-consent" role="region" aria-label="Cookie choice">
