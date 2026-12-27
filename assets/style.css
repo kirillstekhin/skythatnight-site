@@ -2135,3 +2135,12 @@ body.sm-has-sticky-buy { padding-bottom:4.2rem; }
 .sm-trust .st-stars { color:var(--gold,#c9a961); font-style:normal; letter-spacing:.08em; }
 .sm-trust .st-review footer { background:none; border:0; padding:0; margin-top:.3rem; font-style:normal; font-size:.76rem; color:var(--moon-faint,#9aa5b8); }
 .sm-trust .st-review a { color:var(--gold,#c9a961); }
+
+/* раскрытое меню на телефоне: ночной фон вместо кремового (27.12.2026) */
+@media (max-width: 900px) {
+  html body.sm-night header .nav { margin-right: 0; background: #081124; border-bottom-color: rgba(201,169,97,.35); }
+  html body.sm-night header .nav a { color: var(--moon, #e8edf7); }
+  html body.sm-night .mobile-menu-btn { border-color: rgba(201,169,97,.4); }
+  html body.sm-night .mobile-menu-btn:hover,
+  html body.sm-night .mobile-menu-btn.active { background: var(--night-hi, #13213f); color: var(--moon, #e8edf7); border-color: var(--gold, #c9a961); }
+}
