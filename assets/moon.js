@@ -190,7 +190,7 @@ function renderSvg(o) {
 
 /* ── configurator UI (грамматика starmap.js; цены и линки ОБЩИЕ со звёздным) ── */
 const FRAME_TYPES = {
-  print:   { label: 'Print only',    note: 'Museum-grade giclée, shipped rolled',  colors: null },
+  print:   { label: 'Print only',    note: 'Giclée, shipped rolled',  colors: null },
   classic: { label: 'Classic frame', note: 'Gallery classic frame, ready to hang', colors: { black: 'Black', gold: 'Gold', silver: 'Silver' } },
 };
 const PRICES = {
@@ -551,7 +551,7 @@ function refresh() {
 }
 
 const FRAME_ASSETS = {
-  classic: { black: 'frame-classic-black.png', gold: 'frame-classic-gold.png', silver: 'frame-classic-silver.png' },
+  classic: { black: 'frame-flat-black.png', gold: 'frame-flat-gold.png', silver: 'frame-flat-silver.png' },
 };
 function applyPreviewFrame() {
   const pv = document.getElementById('sm-preview');

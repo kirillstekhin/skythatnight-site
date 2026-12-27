@@ -363,7 +363,7 @@ function renderSvg(o) {
 /* Матрица 3×3: размер × формат. Прайс 2026-07-20 (контрибуция ~£9.99/заказ на клетке). */
 const SIZES = { '3040': '30×40 cm', '4050': '40×50 cm', '5070': '50×70 cm' };
 const FRAME_TYPES = {
-  print:   { label: 'Print only',    note: 'Museum-grade giclée, shipped rolled',  colors: null },
+  print:   { label: 'Print only',    note: 'Giclée, shipped rolled',  colors: null },
   classic: { label: 'Classic frame', note: 'Gallery classic frame, ready to hang', colors: { black: 'Black', gold: 'Gold', silver: 'Silver' } },
 };
 const PRICES = {
@@ -770,7 +770,7 @@ function refresh() {
 /* Живая рама на превью: реальные пиксели Prodigi-шевронов (border-image, прозрачная
    середина, slice 80 = ширина планки в ассете; углы-митры не масштабируются). */
 const FRAME_ASSETS = {
-  classic: { black: 'frame-classic-black.png', gold: 'frame-classic-gold.png', silver: 'frame-classic-silver.png' },
+  classic: { black: 'frame-flat-black.png', gold: 'frame-flat-gold.png', silver: 'frame-flat-silver.png' },
 };
 function applyPreviewFrame() {
   const pv = document.getElementById('sm-preview');
@@ -1024,7 +1024,7 @@ function attachControls() {
     document.querySelectorAll('.sm-format').forEach(b => b.classList.toggle('active', b === btn));
     refresh();
   }));
-  // мокапы «Framed by hand»: клик → конфигуратор С ЭТОЙ моделью (тема+формат+цвет)
+  // мокапы «Ready to hang»: клик → конфигуратор С ЭТОЙ моделью (тема+формат+цвет)
   document.querySelectorAll('.sm-frame-pick').forEach(a => a.addEventListener('click', () => {
     const d = a.dataset;
     if (d.theme) state.theme = d.theme;
